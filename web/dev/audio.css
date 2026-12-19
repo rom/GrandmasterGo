@@ -12,3 +12,4 @@ button.big { font-size: 1.3rem; font-family: var(--font-display); }
 .mixer label.chk { flex-direction: row; min-width: 0; align-items: center; }
 .now { color: var(--c-accent-2); }
 .stats { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+input[type="range"] { accent-color: var(--c-accent); }

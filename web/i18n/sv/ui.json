@@ -100,6 +100,7 @@
   },
   "result": {
     "title": "Partiet är slut", "draw": "Jigo – oavgjort", "youWin": "Seger!", "youLose": "Förlust", "wins": "{who} vinner",
+    "youByResign": "Du vinner på uppgivning", "youByPoints": "Du vinner med {margin} poäng",
     "byResign": "{who} vinner på uppgivning", "byPoints": "{who} vinner med {margin} poäng", "jigo": "Båda har lika många poäng",
     "points": "Poäng", "name": "Ditt namn", "submit": "Gå in på topp 10", "enterName": "Skriv ditt namn för topp 10:",
     "ranked": "Du är nummer {rank} på topp 10!", "notRanked": "Sparat – men inte tillräckligt för topp 10 den här gången.",

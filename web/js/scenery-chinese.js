@@ -298,7 +298,7 @@ export function build({ uid }) {
       { depth: 0.12, canvas: 'sky' },
       { depth: 0.2, svg: near2 },
       { depth: 0.35, svg: mid },
-      { depth: 0.35, canvas: 'water' },
+      { depth: 0.35, canvas: 'water', rect: [-50, 810, 2020, 280] },
       { depth: 0.6, svg: near, sprites },
       { depth: 0.8, canvas: 'fx' },
     ],

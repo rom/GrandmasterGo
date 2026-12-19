@@ -232,7 +232,7 @@ export default function minji(p) {
     view: { full: [40, 30, 720, 1370], portrait: [160, 40, 480, 500] },
     pivots: { root: [400, 1370], waist: [400, 470], neck: [400, 292], shoulder: [300, 330], elbow: [266, 550], wrist: [364, 516], shoulderL: [500, 330] },
     face: {
-      eyes: { x: 400, dx: 30, y: 200, w: 38, h: 12.5, slant: 3, lid: 4, wing: 0.14, lashes: 3, lashLen: 7, iris: { r: 10.5, pupil: 0.45 }, crease: true, creaseW: 1.1, lidCol: '#1e0e08', creaseCol: '#b8745c' },
+      eyes: { x: 400, dx: 30, y: 200, w: 38, h: 12.5, slant: 3, lid: 4, wing: 0.14, lashes: 2, lashLen: 8, iris: { r: 10.5, pupil: 0.45 }, crease: true, creaseW: 1.1, lidCol: '#1e0e08', creaseCol: '#b8745c' },
       brows: { x: 400, dx: 31, y: 174, w: 36, thick: 4.5, color: '#2a1a14', arch: 5, range: 8, a: 0.7, b: 0.15, peak: 0.4 },
       mouth: { cx: 400, cy: 250, w: 28, lipH: 4.5, bow: 0.6, lip: '#d9505e', lip2: '#c43a4c', lineW: 2, lineCol: '#7a1e28', innerCol: '#5a1018', tongueCol: '#d2626a', shadeCol: '#c47a6a', drop: 0.55 },
     },

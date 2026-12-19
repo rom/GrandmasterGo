@@ -100,6 +100,7 @@
   },
   "result": {
     "title": "Game over", "draw": "Jigo – a draw", "youWin": "Victory!", "youLose": "Defeat", "wins": "{who} wins",
+    "youByResign": "You win by resignation", "youByPoints": "You win by {margin} points",
     "byResign": "{who} wins by resignation", "byPoints": "{who} wins by {margin} points", "jigo": "Both sides have the same score",
     "points": "Points", "name": "Your name", "submit": "Enter the Top 10", "enterName": "Enter your name for the Top 10:",
     "ranked": "You are number {rank} in the Top 10!", "notRanked": "Saved – but not high enough for the Top 10 this time.",

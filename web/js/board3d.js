@@ -108,7 +108,12 @@ export class Board3D {
     canvas.addEventListener('wheel', this._onWheel, { passive: false });
     canvas.addEventListener('contextmenu', this._onCtx);
     document.addEventListener('visibilitychange', this._onVis);
-    this.ro = new ResizeObserver(() => this.resize());
+    // Debounced: CSS transitions of the container would otherwise reallocate
+    // the drawing buffer (and re-render) on every animation frame.
+    this.ro = new ResizeObserver(() => {
+      clearTimeout(this._roTimer);
+      this._roTimer = setTimeout(() => this.resize(), 120);
+    });
     this.ro.observe(container);
     if (document.fonts && document.fonts.load) {
       document.fonts.load('600 20px Cinzel').then(() => { if (!this.destroyed) { this.redrawTop(); this.overlaySig = ['', '']; this.refreshOverlays(); this.request(); } }).catch(() => {});
@@ -206,6 +211,7 @@ export class Board3D {
 
   /** Releases WebGL resources and removes the canvas. */
   destroy() {
+    clearTimeout(this._roTimer);
     this.destroyed = true;
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();
@@ -324,7 +330,7 @@ export class Board3D {
     const ac = makeCanvas(256, 256);
     const actx = ac.getContext('2d');
     const g = actx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, '#fff'); g.addColorStop(0.3, '#fff'); g.addColorStop(0.45, '#bbb'); g.addColorStop(0.62, '#222'); g.addColorStop(0.7, '#000'); g.addColorStop(1, '#000');
+    g.addColorStop(0, '#fff'); g.addColorStop(0.2, '#fff'); g.addColorStop(0.3, '#999'); g.addColorStop(0.4, '#2a2a2a'); g.addColorStop(0.46, '#000'); g.addColorStop(1, '#000');
     actx.fillStyle = g; actx.fillRect(0, 0, 256, 256);
     const alpha = new THREE.CanvasTexture(ac);
     const mat = new THREE.MeshStandardMaterial({ map: tex, alphaMap: alpha, transparent: true, roughness: 0.88, metalness: 0, color: 0xb4ad98 });

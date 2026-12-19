@@ -4,27 +4,30 @@
 // noise, Karplus–Strong strings) built with ./audio-dsp.js.
 
 import {
-  rng, mtof, modal, noiseBurst, expEnv, ksPluck, normalize, fadeEdges, dcBlock, Biquad, toBuffer, onePoleCoef,
+  rng, mtof, modal, noiseBurst, expEnv, ksPluck, normalize, fadeEdges, dcBlock, Biquad, toBuffer, onePoleCoef, reverbIR,
 } from './audio-dsp.js';
 
 const jit = (R, x, amt) => x * (1 + (R() - 0.5) * 2 * amt);
+
+/** Pre-rendered takes per string note (alternated on repeated notes). */
+export const PLUCK_VARIANTS = 1;
 
 /* ------------------------------------------------------------------ *
  * Plucked-string instruments (Karplus–Strong recipes)                  *
  * ------------------------------------------------------------------ */
 export const PLUCKS = {
   // 13-string koto, silk/tetron strings, ivory tsume picks: bright, woody box
-  koto: { t60: 2.6, damp: 0.22, pick: 0.11, excite: 0.8, noise: 0.25, click: 0.35, clickFreq: 4200, detune: 0.7,
-    body: [[185, 4, 0.5], [370, 5, 0.35], [720, 6, 0.22], [1350, 4, 0.12]], dur: 3.2 },
+  koto: { t60: 2.6, damp: 0.22, pick: 0.11, excite: 0.8, noise: 0.25, click: 0.25, clickFreq: 4200, detune: 0.7,
+    body: [[185, 4, 0.5], [370, 5, 0.35], [720, 6, 0.22], [1350, 4, 0.12]], dur: 2.8 },
   // gayageum: silk strings plucked with bare fingers, warm and round
   gayageum: { t60: 3.0, damp: 0.42, pick: 0.2, excite: 0.35, noise: 0.15, click: 0.04, clickFreq: 2000, detune: 0.5,
-    body: [[150, 4, 0.55], [300, 5, 0.35], [610, 5, 0.18]], dur: 3.4 },
+    body: [[150, 4, 0.55], [300, 5, 0.35], [610, 5, 0.18]], dur: 3.0 },
   // guzheng: steel-wound strings, finger picks, long shimmering sustain
   guzheng: { t60: 4.6, damp: 0.16, pick: 0.09, excite: 0.9, noise: 0.3, click: 0.25, clickFreq: 5200, detune: 1.1, polarMix: 0.45,
-    body: [[210, 4, 0.35], [460, 4, 0.25], [1000, 3, 0.16]], dur: 4.6 },
+    body: [[210, 4, 0.35], [460, 4, 0.25], [1000, 3, 0.16]], dur: 3.8 },
   // biwa: big wooden bachi plectrum, sawari buzz
   biwa: { t60: 2.0, damp: 0.3, pick: 0.07, excite: 0.85, noise: 0.35, click: 0.7, clickFreq: 2600, detune: 0.6, buzz: 0.55,
-    body: [[160, 3, 0.55], [420, 4, 0.4], [900, 3, 0.2]], dur: 2.6 },
+    body: [[160, 3, 0.55], [420, 4, 0.4], [900, 3, 0.2]], dur: 2.3 },
 };
 
 /* ------------------------------------------------------------------ *
@@ -113,7 +116,7 @@ function thunder(sr, R) {
     const lp1 = new Biquad('lowpass', 180, 0.6, sr), lp2 = new Biquad('lowpass', 520, 0.6, sr);
     const envs = new Float32Array(len);
     for (const [bt, bd, ba] of bursts) {
-      const s0 = Math.floor(bt * sr), s1 = Math.min(len, s0 + Math.floor(bd * 7 * sr));
+      const s0 = Math.floor(bt * sr), s1 = Math.min(len, s0 + Math.floor(bd * 5 * sr));
       const k = Math.exp(-1 / (bd * sr)), ra = Math.floor(0.04 * sr);
       let e = ba;
       for (let i = s0; i < s1; i++) { envs[i] += e * Math.min(1, (i - s0) / ra); e *= k; }
@@ -135,10 +138,10 @@ function thunder(sr, R) {
 }
 
 function gongTamTam(sr, R) {
-  const dur = 8;
+  const dur = 7;
   const out = new Float32Array(Math.floor(dur * sr));
   const modes = [];
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < 48; i++) {
     const f = 70 * Math.pow(2, R() * 6.6); // 70 Hz … 6.8 kHz
     const hi = Math.log2(f / 70) / 6.6;
     modes.push({ f, a: (0.6 + R() * 0.6) / Math.pow(f / 70, 0.45), t60: 2.2 + R() * 4 - hi * 2, attack: 0.002 + hi * hi * (0.3 + R() * 0.6), beat: R() < 0.3 ? 0.4 + R() : 0 });
@@ -271,6 +274,9 @@ function cricket(sr, R) {
 }
 
 export const DEFS = {
+  // reverb impulse responses (temple hall, small wooden room)
+  'ir-hall': { sr: 'ctx', variants: 1, render: (sr) => reverbIR(sr, 3.4, { predelay: 0.025, bright: 7000, dark: 1200, seed: 5 }) },
+  'ir-room': { sr: 'ctx', variants: 1, render: (sr) => reverbIR(sr, 0.9, { predelay: 0.006, bright: 9000, dark: 2500, early: 12, seed: 9 }) },
   cricket: { sr: 'ctx', variants: 3, render: (sr, R) => cricket(sr, R) },
   stone: { sr: 'ctx', variants: 8, render: (sr, R) => stone(sr, R, false) },
   'stone-soft': { sr: 'ctx', variants: 4, render: (sr, R) => stone(sr, R, true) },
@@ -291,31 +297,101 @@ export const DEFS = {
   tick: { sr: 'ctx', variants: 2, render: (sr, R, v) => wood(sr, R, v ? [2050, 3300, 5100] : [2600, 4100, 6300], { t60: 0.025, dur: 0.12, click: 0.8, clickF: 5000 }) },
   xiaoluo: { sr: 'ctx', variants: 2, render: (sr, R) => luo(sr, R, { f0: jit(R, 880, 0.02), glide: -0.11, dur: 2, t60: 1.3 }) },
   daluo: { sr: 32000, variants: 2, render: (sr, R) => luo(sr, R, { f0: jit(R, 240, 0.02), glide: 0.1, dur: 4, t60: 2.8 }) },
-  gong: { sr: 32000, variants: 2, render: (sr, R) => gongTamTam(sr, R) },
-  bell: { sr: 24000, variants: 2, render: (sr, R, v) => templeBell(sr, R, v ? 82 : 73) },
+  gong: { sr: 24000, variants: 2, render: (sr, R) => gongTamTam(sr, R) },
+  bell: { sr: 16000, variants: 2, render: (sr, R, v) => templeBell(sr, R, v ? 82 : 73) },
   rin: { sr: 'ctx', variants: 2, render: (sr, R, v) => rin(sr, R, v ? 760 : 680) },
-  thunder: { sr: 22050, variants: 2, render: (sr, R) => thunder(sr, R) },
+  thunder: { sr: 16000, variants: 2, render: (sr, R) => thunder(sr, R) },
   brush: { sr: 'ctx', variants: 4, render: (sr, R, v) => brush(sr, R, 0.45 + v * 0.12) },
   'fan-open': { sr: 'ctx', variants: 2, render: (sr, R) => fan(sr, R, true) },
   'fan-close': { sr: 'ctx', variants: 2, render: (sr, R) => fan(sr, R, false) },
   firework: { sr: 32000, variants: 3, render: (sr, R) => firework(sr, R) },
 };
 
-/** Lazily rendered, cached AudioBuffers. */
+/**
+ * Renders a sample from its cache key, on the main thread or in the worker:
+ *   "name#v"        recipe from DEFS, variant v
+ *   "inst@midi#v"   plucked string note
+ *   "chime@midi"    wind-chime tube
+ * @param {string} key
+ * @param {number} ctxRate the AudioContext sample-rate
+ * @returns {{sr: number, chans: Float32Array[]}}
+ */
+export function renderKey(key, ctxRate) {
+  const at = key.indexOf('@');
+  if (at > 0) {
+    const inst = key.slice(0, at);
+    const [m, vv] = key.slice(at + 1).split('#');
+    const midi = Number(m), v = Number(vv || 0);
+    if (inst === 'chime') return { sr: ctxRate, chans: [chimeTone(ctxRate, mtof(midi), rng(midi * 3 + 1))] };
+    // 32 kHz is plenty for strings and keeps the cache small on phones
+    const sr = Math.min(ctxRate, 32000);
+    return { sr, chans: [ksPluck(sr, mtof(midi), { ...PLUCKS[inst], seed: midi * 13 + v * 101 + 5 })] };
+  }
+  const [name, vv] = key.split('#');
+  const d = DEFS[name];
+  if (!d) throw new Error(`unknown sample ${name}`);
+  const v = Number(vv || 0);
+  const sr = d.sr === 'ctx' ? ctxRate : d.sr;
+  const out = d.render(sr, rng(1000 + v * 7919 + name.length * 31), v);
+  return { sr, chans: Array.isArray(out) ? out : [out] };
+}
+
+/**
+ * Lazily rendered, cached AudioBuffers. Rendering can be off-loaded to a
+ * worker (see request()); anything still missing when needed is rendered
+ * synchronously.
+ */
 export class SampleBank {
   /** @param {BaseAudioContext} ctx */
   constructor(ctx) {
     this.ctx = ctx;
     this.cache = new Map();
+    this.pending = new Set();
+    this.waiting = new Map();
     this.renderMs = 0;
+    this.worker = null;
   }
 
-  _make(key, sr, fn) {
+  /** Uses a module worker (audio-worker.js) for background rendering. */
+  attachWorker(worker) {
+    this.worker = worker;
+    worker.onmessage = (e) => {
+      const { key, sr, chans, error } = e.data;
+      this.pending.delete(key);
+      if (!error && !this.cache.has(key)) this.cache.set(key, toBuffer(this.ctx, sr, chans));
+      const cbs = this.waiting.get(key);
+      if (cbs) { this.waiting.delete(key); for (const cb of cbs) cb(this.cache.get(key) || this._key(key)); }
+    };
+  }
+
+  /** Calls cb(buffer) once `key` is rendered (worker if possible, else now). */
+  whenReady(key, cb) {
+    if (this.cache.has(key) || !this.worker) { cb(this._key(key)); return; }
+    if (!this.waiting.has(key)) this.waiting.set(key, []);
+    this.waiting.get(key).push(cb);
+    this.request([key]);
+  }
+
+  /** Asks the worker (if any) to pre-render these keys. Returns false without worker. */
+  request(keys) {
+    if (!this.worker) return false;
+    for (const key of keys) {
+      if (this.cache.has(key) || this.pending.has(key)) continue;
+      this.pending.add(key);
+      this.worker.postMessage({ key, rate: this.ctx.sampleRate });
+    }
+    return true;
+  }
+
+  /** Number of keys still being rendered in the worker. */
+  get backlog() { return this.pending.size; }
+
+  _key(key) {
     let b = this.cache.get(key);
     if (!b) {
       const t0 = performance.now();
-      const realSr = sr === 'ctx' ? this.ctx.sampleRate : sr;
-      b = toBuffer(this.ctx, realSr, fn(realSr));
+      const { sr, chans } = renderKey(key, this.ctx.sampleRate);
+      b = toBuffer(this.ctx, sr, chans);
       this.cache.set(key, b);
       this.renderMs += performance.now() - t0;
     }
@@ -325,19 +401,39 @@ export class SampleBank {
   /** Number of variants of a recipe. */
   variants(name) { return DEFS[name]?.variants || 1; }
 
-  /** Gets sample `name`; variant undefined → random variant. */
-  get(name, variant) {
+  /** Cache key of sample `name` (variant undefined → random). */
+  key(name, variant) {
     const d = DEFS[name];
     if (!d) throw new Error(`unknown sample ${name}`);
     const v = variant === undefined ? Math.floor(Math.random() * d.variants) : Math.abs(variant | 0) % d.variants;
-    return this._make(`${name}#${v}`, d.sr, (sr) => d.render(sr, rng(1000 + v * 7919 + name.length * 31), v));
+    return `${name}#${v}`;
   }
 
+  /** Gets sample `name`; variant undefined → random variant. */
+  get(name, variant) { return this._key(this.key(name, variant)); }
+
+  /** Cache key of a plucked string note. */
+  pluckKey(inst, midi, variant = 0) { return `${inst}@${midi}#${variant % PLUCK_VARIANTS}`; }
+
   /** Plucked string note (Karplus–Strong) at a MIDI pitch. */
-  pluck(inst, midi, variant = 0) {
-    const p = PLUCKS[inst];
-    const v = variant % 2;
-    return this._make(`${inst}@${midi}#${v}`, 'ctx', (sr) => ksPluck(sr, mtof(midi), { ...p, seed: midi * 13 + v * 101 + 5 }));
+  pluck(inst, midi, variant = 0) { return this._key(this.pluckKey(inst, midi, variant)); }
+
+  /** Wind-chime tube at a MIDI pitch. */
+  chime(midi) { return this._key(`chime@${midi}`); }
+
+  /** Frees cached string notes of instruments not in `keep` (a Set). */
+  trimPlucks(keep) {
+    for (const k of [...this.cache.keys()]) {
+      const at = k.indexOf('@');
+      if (at > 0 && PLUCKS[k.slice(0, at)] && !keep.has(k.slice(0, at))) this.cache.delete(k);
+    }
+  }
+
+  /** Approximate cache size in bytes. */
+  get bytes() {
+    let n = 0;
+    for (const b of this.cache.values()) n += b.length * b.numberOfChannels * 4;
+    return n;
   }
 
   /** A time-reversed copy of a sample (for swells). */
@@ -352,12 +448,4 @@ export class SampleBank {
     }
     return b;
   }
-
-  /** Wind-chime tube at a MIDI pitch. */
-  chime(midi) {
-    return this._make(`chime@${midi}`, 'ctx', (sr) => chimeTone(sr, mtof(midi), rng(midi * 3 + 1)));
-  }
-
-  /** Pre-renders a list of [kind, …args] requests (used to warm up). */
-  warm(list) { for (const [k, ...a] of list) this[k](...a); }
 }

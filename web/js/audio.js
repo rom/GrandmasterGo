@@ -17,7 +17,7 @@
 // audio-samples.js); a lookahead scheduler composes one bar at a time
 // (audio-seq.js) from data-only track descriptions (audio-tracks.js).
 
-import { reverbIR, toBuffer, rng } from './audio-dsp.js';
+import { toBuffer, rng } from './audio-dsp.js';
 import { SampleBank } from './audio-samples.js';
 import { Sequencer, SCALES } from './audio-seq.js';
 import { TRACK_DATA } from './audio-tracks.js';
@@ -132,9 +132,7 @@ export class AudioEngine {
 
     // reverbs (synthesised impulse responses)
     this.hall = ctx.createConvolver();
-    this.hall.buffer = toBuffer(ctx, sr, reverbIR(sr, 3.4, { predelay: 0.025, bright: 7000, dark: 1200, seed: 5 }));
     this.room = ctx.createConvolver();
-    this.room.buffer = toBuffer(ctx, sr, reverbIR(sr, 0.9, { predelay: 0.006, bright: 9000, dark: 2500, early: 12, seed: 9 }));
     const hallRet = g(0.9), roomRet = g(0.8);
     this.hall.connect(hallRet).connect(this.master);
     this.room.connect(roomRet).connect(this.master);
@@ -172,12 +170,26 @@ export class AudioEngine {
       };
       document.addEventListener('visibilitychange', this._onVis);
     }
-    // warm the most-used samples in small idle slices
+    // background sample rendering: a module worker when available, else
+    // small idle slices on the main thread
     this._warmQueue = [];
-    for (let v = 0; v < 8; v++) this._warmQueue.push(() => this.bank.get('stone', v));
-    for (let v = 0; v < 4; v++) this._warmQueue.push(() => this.bank.get('stone-soft', v));
-    for (const n of ['stone-stone', 'lid', 'tick', 'thud', 'muyu', 'fan-open', 'fan-close', 'hyoshigi']) for (let v = 0; v < this.bank.variants(n); v++) this._warmQueue.push(() => this.bank.get(n, v));
-    this._runWarm();
+    if (!this._manual && typeof Worker !== 'undefined') {
+      try {
+        const w = new Worker(new URL('./audio-worker.js', import.meta.url), { type: 'module' });
+        w.onerror = () => { this.bank.worker = null; this.bank.pending.clear(); };
+        this.bank.attachWorker(w);
+        this._worker = w;
+      } catch { /* no module workers: fall back to idle slices */ }
+    }
+    // reverb impulse responses are synthesised in the worker too
+    this.bank.whenReady('ir-room#0', (b) => { this.room.buffer = b; this.bank.cache.delete('ir-room#0'); });
+    this.bank.whenReady('ir-hall#0', (b) => { this.hall.buffer = b; this.bank.cache.delete('ir-hall#0'); });
+    this._warmKeys(['tick#0', 'tick#1', 'fan-open#0', 'fan-close#0', 'chime@93']);
+    const keys = [];
+    for (let v = 0; v < 8; v++) keys.push(`stone#${v}`);
+    for (const n of ['stone-soft', 'stone-stone', 'lid', 'thud', 'muyu', 'hyoshigi']) for (let v = 0; v < this.bank.variants(n); v++) keys.push(`${n}#${v}`);
+    if (this._manual || !this.bank.worker) this._warmKeys(keys);
+    else setTimeout(() => this._warmKeys(keys), 600); // music instruments first
   }
 
   /** Periodic PeriodicWave cache (flutes, shō). */
@@ -192,8 +204,11 @@ export class AudioEngine {
     return w;
   }
 
-  _runWarm() {
-    if (this._warmTimer || !this._warmQueue.length) return;
+  /** Pre-renders sample keys in the worker, or in idle main-thread slices. */
+  _warmKeys(keys) {
+    if (this.bank.request(keys)) return;
+    for (const k of keys) this._warmQueue.push(() => this.bank._key(k));
+    if (this._warmTimer || !this._warmQueue.length || this._manual) return;
     const step = () => {
       this._warmTimer = null;
       const t0 = performance.now();
@@ -205,33 +220,32 @@ export class AudioEngine {
     this._warmTimer = setTimeout(step, 30);
   }
 
-  /** Queues the pitches/samples a track will need for background rendering. */
-  _prewarm(id) {
+  /** Sample keys a track will need: its string notes first, then percussion. */
+  _trackKeys(id) {
     const T = TRACK_DATA[id];
     const scale = Array.isArray(T.scale) ? T.scale : SCALES[T.scale];
+    const notes = [], hits = [];
     for (const L of Object.values(T.layers)) {
-      if (L.type === 'perc') {
-        const names = new Set();
-        for (const P of Object.values(L.patterns)) for (const ln of [...P.lines, ...(P.fill || [])]) names.add(ln.voice === 'swell' ? 'gong' : ln.i);
-        for (const n of names) for (let v = 0; v < this.bank.variants(n); v++) this._warmQueue.push(() => this.bank.get(n, v));
-        continue;
-      }
-      if (L.type === 'texture' && L.inst && !L.voice) { for (let v = 0; v < this.bank.variants(L.inst); v++) this._warmQueue.push(() => this.bank.get(L.inst, v)); continue; }
+      const names = new Set();
+      if (L.type === 'perc') for (const P of Object.values(L.patterns)) for (const ln of [...P.lines, ...(P.fill || [])]) names.add(ln.voice === 'swell' ? 'gong' : ln.i);
+      if (L.type === 'texture' && L.inst && !L.voice) names.add(L.inst);
+      for (const n of names) for (let v = 0; v < this.bank.variants(n); v++) hits.push(`${n}#${v}`);
       const inst = L.inst;
       if (!inst || !PLUCK_PLAY[inst] || FLUTES[inst]) continue;
       for (let d = -3; d <= 13; d++) {
         const m = T.key + 12 * (L.oct || 0) + scale[((d % 5) + 5) % 5] + 12 * Math.floor(d / 5);
-        if (m < 28 || m > 100) continue;
-        this._warmQueue.unshift(() => this.bank.pluck(inst, m, 0), () => this.bank.pluck(inst, m, 1));
+        if (m >= 28 && m <= 100) notes.push(this.bank.pluckKey(inst, m, 0));
       }
     }
-    this._runWarm();
+    return [...new Set([...notes, ...hits])];
   }
 
   /** Stops timers, closes the context (if we created it). */
   destroy() {
     clearInterval(this._timer);
     clearTimeout(this._warmTimer);
+    clearTimeout(this._trimTimer);
+    if (this._worker) this._worker.terminate();
     if (this._onVis) document.removeEventListener('visibilitychange', this._onVis);
     if (this.ctx && !this._ctxOpt && this.ctx.close) this.ctx.close().catch(() => {});
     this.ctx = null;
@@ -356,9 +370,22 @@ export class AudioEngine {
     if (fade > 0.05) { bus.gain.setValueAtTime(0.0001, t); bus.gain.linearRampToValueAtTime(gain, t + fade); } else bus.gain.value = gain;
     const seq = new Sequencer(this, id, T, bus);
     seq.start(t + 0.12);
-    this._cur = { id, seq, bus, send };
+    const keys = this._trackKeys(id);
+    this._cur = { id, seq, bus, send, keys };
+    // with a worker, hold the first bar (≤ 2 s) until the instruments are
+    // rendered off the main thread; the music fades in anyway
+    if (this.bank.worker && keys.some((k) => !this.bank.cache.has(k))) this._cur.holdUntil = t + 2;
     this._want = id;
-    this._prewarm(id);
+    this._warmKeys(keys);
+    // free string samples of instruments the new track does not use (memory on phones)
+    if (!this._manual) {
+      clearTimeout(this._trimTimer);
+      this._trimTimer = setTimeout(() => {
+        const keep = new Set(['koto']); // used by sound effects
+        for (const L of Object.values(TRACK_DATA[this.currentTrack || id].layers)) if (L.inst) keep.add(L.inst);
+        this.bank.trimPlucks(keep);
+      }, (fade + 8) * 1000);
+    }
     if (this._manual) this.pump();
   }
 
@@ -369,6 +396,10 @@ export class AudioEngine {
     this._lastTick = now;
     this.intensityValue += (this._intensityTarget - this.intensityValue) * (1 - Math.exp(-dt / 2));
     const cur = this._cur;
+    if (cur && cur.holdUntil) {
+      if (now < cur.holdUntil && cur.keys.some((k) => this.bank.pending.has(k))) cur.seq.nextBar = Math.max(cur.seq.nextBar, now + 0.1);
+      else cur.holdUntil = 0;
+    }
     if (cur && !this._paused) {
       if (cur.seq.nextBar < now) cur.seq.nextBar = now + 0.05; // fell behind (throttled): resync
       try { cur.seq.pump(now + LOOKAHEAD); } catch (e) { console.error('audio: sequencer', e); cur.seq.stop(); }

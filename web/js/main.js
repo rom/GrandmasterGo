@@ -537,6 +537,7 @@ class App {
     this.cinemaActive = true;
     this.input.enabled = false;
     this.root.dataset.cinema = '1';
+    this.renderer?.setPaused?.(true); // hidden behind the film
     const ctx = {
       t, tList: (k) => { const v = t(k); return Array.isArray(v) ? v : []; },
       audio: this.audio ? { sfx: (n, o) => this.audio.sfx(n, o), playMusic: (tr) => this.playMusic(tr), stopMusic: () => this.audio.stopMusic?.() } : null,
@@ -553,6 +554,7 @@ class App {
       this.cinemaActive = false;
       this.input.enabled = true;
       delete this.root.dataset.cinema;
+      this.renderer?.setPaused?.(document.hidden);
     }
   }
 

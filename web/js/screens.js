@@ -538,7 +538,7 @@ export function scoreTable(sc, rules) {
   if (sc.handicapComp) rowsData.push([t('ui.count.hcomp'), '', sc.handicapComp]);
   rowsData.push([t('ui.count.total'), sc.black, sc.white]);
   return el('table', { class: 'score-tbl' },
-    el('thead', {}, el('tr', {}, el('th', {}, t('ui.scoring.' + sc.scoring)), el('th', {}, stoneIcon(1), ' ', t('ui.color.black')), el('th', {}, stoneIcon(2), ' ', t('ui.color.white')))),
+    el('thead', {}, el('tr', {}, el('th', {}), el('th', {}, stoneIcon(1), ' ', t('ui.color.black')), el('th', {}, stoneIcon(2), ' ', t('ui.color.white')))),
     el('tbody', {}, rowsData.map((r, i) => el('tr', { class: i === rowsData.length - 1 ? 'total' : '' }, r.map((c, j) => el(j ? 'td' : 'th', { scope: j ? null : 'row' }, String(c)))))));
 }
 
@@ -551,8 +551,9 @@ export function resultScreen(app, info) {
   const heading = !info.winner ? t('ui.result.draw')
     : m.vsAI ? (youWon ? t('ui.result.youWin') : t('ui.result.youLose'))
       : t('ui.result.wins', { who: winnerName });
-  const detail = info.resign ? t('ui.result.byResign', { who: winnerName })
-    : info.winner ? t('ui.result.byPoints', { who: winnerName, margin: info.margin }) : t('ui.result.jigo');
+  const detail = !info.winner ? t('ui.result.jigo')
+    : youWon ? (info.resign ? t('ui.result.youByResign') : t('ui.result.youByPoints', { margin: info.margin }))
+      : info.resign ? t('ui.result.byResign', { who: winnerName }) : t('ui.result.byPoints', { who: winnerName, margin: info.margin });
   const parts = [
     el('div', { class: ['res-head', youWon && 'won'] }, el('div', { class: 'res-seal', 'aria-hidden': 'true' }, info.winner ? (youWon || !m.vsAI ? '勝' : '負') : '和'), el('h2', {}, heading)),
     el('p', { class: 'res-detail' }, detail, ' · ', el('code', {}, info.result)),

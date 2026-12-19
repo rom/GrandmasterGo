@@ -392,6 +392,10 @@ export class Character {
 
   _frame(now) {
     if (this._paused) return;
+    // Idle life is gentle: render it at ~30 fps to halve SVG rasterisation;
+    // actions, talking and blinks run at the full frame rate.
+    const busy = this.action || now < this.talkUntil || this.blinkT >= 0 || this.blinkAt - now < 40;
+    if (!busy && this._last && now - this._last < 30) return;
     const dt = this._last ? Math.min(0.1, (now - this._last) / 1000) : 0.016;
     this._last = now;
     this._apply(now, false, dt);

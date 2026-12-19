@@ -72,6 +72,10 @@ class SceneInstance {
         const c = document.createElement('canvas');
         div.appendChild(c);
         rec.canvas = c;
+        rec.rect = L.rect || null; // optional sub-rectangle [x, y, w, h] in design units
+        rec.maxPix = L.maxPix || 3.2e6; // pixel budget: keeps 4K uploads cheap
+        rec.off = [0, 0];
+        rec.dpr = 1;
         this.ctx[L.canvas] = c.getContext('2d');
         this.canvases.push(rec);
       }
@@ -116,8 +120,22 @@ class SceneInstance {
       st.height = `${bh}px`;
       if (L.svg) L.svg.setAttribute('viewBox', vb);
       if (L.canvas) {
-        L.canvas.width = Math.round(bw * dpr);
-        L.canvas.height = Math.round(bh * dpr);
+        let px = 0, py = 0, pw = bw, ph = bh;
+        if (L.rect) {
+          const [rx, ry, rw, rh] = L.rect;
+          px = Math.max(0, Math.floor((rx - vx) * s));
+          py = Math.max(0, Math.floor((ry - vy) * s));
+          pw = Math.max(1, Math.min(bw, Math.ceil((rx + rw - vx) * s)) - px);
+          ph = Math.max(1, Math.min(bh, Math.ceil((ry + rh - vy) * s)) - py);
+          const cs = L.canvas.style;
+          cs.left = `${px}px`; cs.top = `${py}px`; cs.width = `${pw}px`; cs.height = `${ph}px`;
+        }
+        let d = dpr;
+        if (pw * ph * d * d > L.maxPix) d = Math.sqrt(L.maxPix / (pw * ph));
+        L.off = [px, py];
+        L.dpr = d;
+        L.canvas.width = Math.round(pw * d);
+        L.canvas.height = Math.round(ph * d);
       }
       for (const { el, sp } of L.sprites) {
         el.style.left = `${(sp.x - vx) * s}px`;
@@ -133,12 +151,12 @@ class SceneInstance {
   draw(dt) {
     const v = this.view;
     if (!v || !this.spec.frame) return;
-    const k = v.s * v.dpr;
     for (const L of this.canvases) {
       const c = L.canvas.getContext('2d');
+      const k = v.s * L.dpr;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.clearRect(0, 0, L.canvas.width, L.canvas.height);
-      c.setTransform(k, 0, 0, k, -v.vx * k, -v.vy * k);
+      c.setTransform(k, 0, 0, k, -(v.vx * v.s + L.off[0]) * L.dpr, -(v.vy * v.s + L.off[1]) * L.dpr);
     }
     this.spec.frame(this.ctx, this.t, dt, this);
   }

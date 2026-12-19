@@ -96,11 +96,11 @@ export function ksPluck(sr, freq, o = {}) {
     t60 = 2.5, damp = 0.3, pick = 0.13, excite = 0.6, noise = 0.35, click = 0.1, clickFreq = 3500,
     body = [], buzz = 0, detune = 0.4, dur = 3, seed = 1, polarMix = 0.35,
   } = o;
-  const len = Math.floor(dur * sr);
+  // higher notes ring shorter, like real strings (and need a shorter buffer)
+  const t60f = t60 * Math.pow(Math.max(freq, 60) / 220, -0.45);
+  const len = Math.floor(Math.min(dur, t60f * 1.1 + 0.15) * sr);
   const out = new Float32Array(len);
   const R = rng(seed);
-  // higher notes ring shorter, like real strings
-  const t60f = t60 * Math.pow(Math.max(freq, 60) / 220, -0.45);
   const pol = [[0, 1 - polarMix, t60f], [detune, polarMix, t60f * 0.7]];
   for (const [cents, amp, tt] of pol) {
     if (amp <= 0) continue;
@@ -248,14 +248,18 @@ export function reverbIR(sr, seconds, o = {}) {
     const buf = new Float32Array(len);
     const pd = Math.floor(predelay * sr);
     let lp = 0;
+    let a = 0, env = 1;
+    const decay = Math.exp(-6.9 / (seconds * sr));
     for (let i = pd; i < len; i++) {
-      const t = (i - pd) / sr;
-      const fc = dark + (bright - dark) * Math.exp(-t / (seconds * 0.25));
-      const a = onePoleCoef(fc, sr);
+      if (((i - pd) & 63) === 0) { // update the air-absorption filter every 64 samples
+        const t = (i - pd) / sr;
+        a = onePoleCoef(dark + (bright - dark) * Math.exp(-t / (seconds * 0.25)), sr);
+      }
       const n = R() * 2 - 1;
       lp += a * (n * (density >= 1 || R() < density ? 1 : 0) - lp);
-      const env = Math.exp((-6.9 * t) / seconds) * Math.min(1, t / 0.02);
-      buf[i] = lp * env;
+      const k = i - pd;
+      buf[i] = lp * env * (k < 0.02 * sr ? k / (0.02 * sr) : 1);
+      env *= decay;
     }
     // early reflections
     for (let e = 0; e < early; e++) {

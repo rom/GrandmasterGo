@@ -86,7 +86,12 @@ export class Board2D {
     c.addEventListener('pointercancel', this._onLeave);
     c.addEventListener('contextmenu', (e) => e.preventDefault());
     document.addEventListener('visibilitychange', this._onVis);
-    this.ro = new ResizeObserver(() => this.resize());
+    // Debounced: CSS transitions of the container would otherwise reallocate
+    // the drawing buffer (and re-render) on every animation frame.
+    this.ro = new ResizeObserver(() => {
+      clearTimeout(this._roTimer);
+      this._roTimer = setTimeout(() => this.resize(), 120);
+    });
     this.ro.observe(container);
     if (document.fonts && document.fonts.load) {
       document.fonts.load('600 20px Cinzel').then(() => { this.staticDirty = true; this.request(); }).catch(() => {});
@@ -175,6 +180,7 @@ export class Board2D {
 
   /** Removes the canvas and all listeners. */
   destroy() {
+    clearTimeout(this._roTimer);
     this.destroyed = true;
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();

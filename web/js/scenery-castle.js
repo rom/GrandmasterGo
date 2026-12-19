@@ -257,7 +257,7 @@ export function build({ uid }) {
         { x: kx - 150, y: btop - 150, w: 300, h: 160, markup: glowMarkup(`${P}-g1`, 150, 80), cls: 'scn-flicker', dur: 4 },
         { x: 920, y: wtop - 70, w: 120, h: 80, markup: glowMarkup(`${P}-g2`, 60, 40), cls: 'scn-flicker', dur: 3.4, delay: 1 },
       ] },
-      { depth: 0.3, canvas: 'water' },
+      { depth: 0.3, canvas: 'water', rect: [-50, 790, 2020, 300] },
       { depth: 0.55, svg: near, sprites: [
         { x: 560 - 60, y: 935 - 0.62 * 250 - 30, w: 120, h: 90, markup: glowMarkup(`${P}-g3`, 60, 45), cls: 'scn-flicker', dur: 2.6 },
         { x: 1840 - 50, y: 1000 - 0.5 * 250 - 26, w: 100, h: 76, markup: glowMarkup(`${P}-g4`, 50, 38), cls: 'scn-flicker', dur: 3, delay: 0.7 },

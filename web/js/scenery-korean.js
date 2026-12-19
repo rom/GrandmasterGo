@@ -138,7 +138,7 @@ function hanok(r, P, cx, eaveY, w) {
     tiles += `<path d="M${n(x)} ${n(gTop)}V${n(eaveY + 20)}" stroke="#262a31" stroke-width="3.2"/>`;
     tiles += `<path d="M${n(x + 4)} ${n(gTop)}V${n(eaveY + 20)}" stroke="#8992a0" stroke-width="1.6" opacity="0.55"/>`;
   }
-  s += `<g clip-path="url(#${P}-rc)">${tiles}<rect x="${n(L[0])}" y="${n(gTop)}" width="${n(R[0] - L[0])}" height="${n(eaveY - gTop + 20)}" fill="url(#${P}-rshade)"/></g>`;
+  s += `<g clip-path="url(#${P}-rc)">${tiles}<rect x="${n(L[0])}" y="${n(gTop)}" width="${n(R[0] - L[0])}" height="${n(eaveY - gTop + 20)}" fill="url(#${P}-rshade)"/><rect x="${n(L[0])}" y="${n(gTop)}" width="${n(R[0] - L[0])}" height="${n(eaveY - gTop + 20)}" fill="url(#${P}-rsun)"/></g>`;
   // ridge (yongmaru) with stacked tiles and upturned ends
   const rx0 = cx - w * 0.22, rx1 = cx + w * 0.22;
   s += `<path d="M${n(rx0 - 40)} ${n(gTop - 34)}Q${n(rx0 - 20)} ${n(gTop - 6)} ${n(rx0)} ${n(gTop - 6)}L${n(rx1)} ${n(gTop - 6)}Q${n(rx1 + 20)} ${n(gTop - 6)} ${n(rx1 + 40)} ${n(gTop - 34)}L${n(rx1 + 36)} ${n(gTop + 10)}L${n(rx0 - 36)} ${n(gTop + 10)}Z" fill="#2b3038"/>`;
@@ -198,7 +198,7 @@ function gate(r, P, cx, eaveY, w) {
   s += `<clipPath id="${P}-gc"><path d="${body}"/></clipPath>`;
   let tl = '';
   for (let x = L[0]; x < R[0]; x += 12) tl += `<path d="M${n(x)} ${n(eaveY - 170)}V${n(eaveY + 10)}" stroke="#262a31" stroke-width="3"/><path d="M${n(x + 4)} ${n(eaveY - 170)}V${n(eaveY + 10)}" stroke="#8992a0" stroke-width="1.4" opacity="0.5"/>`;
-  s += `<g clip-path="url(#${P}-gc)">${tl}<rect x="${n(L[0])}" y="${n(eaveY - 170)}" width="${n(R[0] - L[0])}" height="190" fill="url(#${P}-rshade)"/></g>`;
+  s += `<g clip-path="url(#${P}-gc)">${tl}<rect x="${n(L[0])}" y="${n(eaveY - 170)}" width="${n(R[0] - L[0])}" height="190" fill="url(#${P}-rshade)"/><rect x="${n(L[0])}" y="${n(eaveY - 170)}" width="${n(R[0] - L[0])}" height="190" fill="url(#${P}-rsun)"/></g>`;
   s += `<path d="${eave}" fill="#2b3038"/>`;
   const rx0 = cx - w * 0.31, rx1 = cx + w * 0.31, ry = eaveY - 150;
   s += `<path d="M${n(rx0 - 34)} ${n(ry - 30)}Q${n(rx0 - 16)} ${n(ry - 6)} ${n(rx0)} ${n(ry - 6)}L${n(rx1)} ${n(ry - 6)}Q${n(rx1 + 16)} ${n(ry - 6)} ${n(rx1 + 34)} ${n(ry - 30)}L${n(rx1 + 30)} ${n(ry + 8)}L${n(rx0 - 30)} ${n(ry + 8)}Z" fill="#2b3038"/>`;
@@ -245,6 +245,7 @@ export function build({ uid }) {
   let mid = `<defs>
     ${lin(`${P}-roof`, [[0, '#4c5462'], [1, '#353b45']])}
     ${lin(`${P}-rshade`, [[0, '#000', 0], [0.75, '#000', 0.08], [1, '#000', 0.4]])}
+    ${lin(`${P}-rsun`, [[0, '#ffe8c0', 0.28], [0.45, '#ffe8c0', 0.04], [1, '#000', 0.22]], 0, 0, 1, 0)}
     ${lin(`${P}-pillar`, [[0, '#5a2418'], [0.35, '#9a4632'], [1, '#4a1d14']], 0, 0, 1, 0)}
     ${lin(`${P}-door`, [[0, '#9b6a3f'], [1, '#7a4c2b']], 0, 0, 1, 0)}
     ${lin(`${P}-gran`, [[0, '#d9d3c4'], [1, '#a9a293']])}

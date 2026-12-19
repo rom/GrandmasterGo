@@ -118,18 +118,18 @@ function cherryTree(r, P, { trunk, trunkW = [90, 40], limbs, density = 1 }) {
       branches += `<path d="${smooth(b.pts.map(([x, y]) => [x - b.w * 0.22, y]))}" stroke="#6d5655" stroke-width="${n(b.w * 0.12)}" fill="none" opacity="0.5" stroke-linecap="round"/>`;
     }
   }
-  for (const [tx, ty] of tips) back += `<path d="${blob(r, tx + 8, ty + 12, 48 * density, 36 * density, 9, 0.25)}" fill="#dc93ab" opacity="0.5"/>`;
+  for (const [tx, ty] of tips) back += `<path d="${blob(r, tx + 8, ty + 12, 58 * density, 44 * density, 9, 0.25)}" fill="#dc93ab" opacity="0.5"/>`;
   for (const [tx, ty, d] of tips) {
-    const R = (d <= 1 ? r.range(24, 40) : r.range(28, 46)) * density;
+    const R = (d <= 1 ? r.range(30, 48) : r.range(34, 54)) * density;
     back += `<path d="${blob(r, tx + 8, ty + 10, R * 1.2, R * 0.85, 9, 0.24)}" fill="${r.pick(pinkDark)}" opacity="0.85"/>`;
     for (let i = 0; i < 3; i++) {
       const a = r.range(0, Math.PI * 2), d2 = r.range(R * 0.1, R * 0.6);
       front += `<path d="${blob(r, tx + Math.cos(a) * d2, ty + Math.sin(a) * d2 * 0.7, R * r.range(0.5, 0.75), R * r.range(0.4, 0.6), 8, 0.22)}" fill="url(#${P}-bl)" opacity="${n(r.range(0.85, 1))}"/>`;
     }
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 1; i++) {
       front += `<path d="${blob(r, tx - R * 0.3 + r.gauss() * R * 0.3, ty - R * 0.35 + r.gauss() * R * 0.2, R * r.range(0.18, 0.32), R * r.range(0.12, 0.22), 7, 0.25)}" fill="${r.pick(pinkLight)}" opacity="0.85"/>`;
     }
-    const nf = Math.round(r.range(5, 10) * density);
+    const nf = Math.round(r.range(5, 9) * density);
     for (let i = 0; i < nf; i++) {
       const a = r.range(0, Math.PI * 2), d2 = Math.sqrt(r()) * R * 0.95;
       flowers += `<use href="#${P}-fl${r() < 0.6 ? 'a' : 'b'}" transform="translate(${n(tx + Math.cos(a) * d2)} ${n(ty + Math.sin(a) * d2 * 0.8)}) rotate(${n(r.range(0, 72))}) scale(${n(r.range(0.55, 1.15))})"/>`;
@@ -139,14 +139,14 @@ function cherryTree(r, P, { trunk, trunkW = [90, 40], limbs, density = 1 }) {
 }
 
 function mapleTree(r, P, x, y) {
-  const t = growTree(r, { x, y, angle: -Math.PI / 2 - 0.05, len: 150, width: 26, depth: 6, spread: 0.7, decay: 0.72, wobble: 0.4, gravity: 0.5, forks: [2, 3] });
+  const t = growTree(r, { x, y, angle: -Math.PI / 2 - 0.05, len: 165, width: 26, depth: 5, spread: 0.7, decay: 0.72, wobble: 0.4, gravity: 0.5, forks: [2, 3] });
   let s = '';
   const reds = ['#9e2420', '#b3302a', '#c2412f', '#8a1c1c', '#cc5236'];
   for (const [tx, ty] of t.tips) s += `<path d="${blob(r, tx + 4, ty + 6, r.range(26, 40), r.range(18, 28), 9, 0.3)}" fill="#5e1714" opacity="0.85"/>`;
   for (const b of t.branches) s += `<path d="${b.d}" fill="#3b2621"/>`;
   for (const [tx, ty] of t.tips) {
     for (let i = 0; i < 5; i++) s += `<path d="${blob(r, tx + r.gauss() * 20, ty + r.gauss() * 14, r.range(10, 20), r.range(8, 15), 8, 0.3)}" fill="${r.pick(reds)}" opacity="0.92"/>`;
-    for (let i = 0; i < 9; i++) s += `<use href="#${P}-mp" transform="translate(${n(tx + r.gauss() * 26)} ${n(ty + r.gauss() * 18 - 6)}) rotate(${n(r.range(-40, 40))}) scale(${n(r.range(0.5, 0.95))})" fill="${r.pick(['#d2553a', '#e0663f', '#b83a2a', '#e98a4e'])}"/>`;
+    for (let i = 0; i < 6; i++) s += `<use href="#${P}-mp" transform="translate(${n(tx + r.gauss() * 26)} ${n(ty + r.gauss() * 18 - 6)}) rotate(${n(r.range(-40, 40))}) scale(${n(r.range(0.5, 0.95))})" fill="${r.pick(['#d2553a', '#e0663f', '#b83a2a', '#e98a4e'])}"/>`;
   }
   return s;
 }
@@ -234,7 +234,7 @@ export function build({ uid }) {
   // far bank lawn
   midb += `<path d="M-40 690 Q 400 640 900 662 T 1960 650 L1960 ${WATER_Y + 40} L-40 ${WATER_Y + 40}Z" fill="url(#${P}-lawn)"/>`;
   // clipped shrubs (karikomi) & azaleas on the far bank
-  let shrubs = '';
+  let shrubs = '', shrubsR = '';
   for (let i = 0; i < 34; i++) {
     const x = r.range(380, 1700), y = r.range(700, 752);
     const az = r() < 0.4;
@@ -242,8 +242,9 @@ export function build({ uid }) {
     const base = az ? r.pick(['#d9628a', '#e0779b', '#c94f79']) : r.pick(['#4f6e47', '#5a7a4c', '#466642']);
     const hi = az ? '#f4a3bf' : '#86a56a';
     shrubs += `<path d="M${n(x - w)} ${n(y)}Q${n(x - w)} ${n(y - h * 1.6)} ${n(x)} ${n(y - h * 1.7)}Q${n(x + w)} ${n(y - h * 1.6)} ${n(x + w)} ${n(y)}Z" fill="${base}"/>`;
+    shrubsR += `<path d="M${n(x - w)} ${n(y)}Q${n(x - w)} ${n(y - h * 1.6)} ${n(x)} ${n(y - h * 1.7)}Q${n(x + w)} ${n(y - h * 1.6)} ${n(x + w)} ${n(y)}Z" fill="${base}"/>`;
     const tones = az ? ['#f08fb0', '#e46c95', '#f7b3c9', '#c94f79'] : ['#6b8c55', '#5a7a4c', '#7f9f63', '#44633d'];
-    for (let j = 0; j < 46; j++) {
+    for (let j = 0; j < 30; j++) {
       const u = r.range(-0.92, 0.92);
       const top = y - h * 1.65 * Math.sqrt(1 - u * u);
       const py = r.range(top, y - 2);
@@ -254,13 +255,14 @@ export function build({ uid }) {
   }
   // maple behind bridge
   const maple = mapleTree(r, P, 1745, 770);
+  const mapleR = `<ellipse cx="1745" cy="560" rx="210" ry="170" fill="#9e2420"/><rect x="1735" y="560" width="20" height="210" fill="#3b2621"/>`;
   midb += `<g>${maple}</g>`;
   midb += shrubs;
   // water
   const pond = smooth([[360, WATER_Y + 6], [700, WATER_Y - 4], [1100, WATER_Y + 2], [1500, WATER_Y - 6], [1980, WATER_Y]], false) + `L1980 1100L330 1100Q300 980 360 ${WATER_Y + 6}Z`;
   midb += `<path d="${pond}" fill="url(#${P}-water)"/>`;
   // reflections: bank/shrubs and maple, bridge
-  midb += `<g mask="url(#${P}-rmask)"><g transform="translate(0 ${WATER_Y * 2 + 6}) scale(1 -1)" opacity="0.6" filter="url(#${P}-rb)">${shrubs}${maple}${bridge(P, 1180, 1830, 800, 128, true)}</g></g>`;
+  midb += `<g mask="url(#${P}-rmask)"><g transform="translate(0 ${WATER_Y * 2 + 6}) scale(1 -1)" opacity="0.6" filter="url(#${P}-rb)">${shrubsR}${mapleR}${bridge(P, 1180, 1830, 800, 128, true)}</g></g>`;
   // horizontal sheen lines
   for (let i = 0; i < 60; i++) {
     const y = WATER_Y + 10 + Math.pow(r(), 1.6) * 300, x = r.range(380, 1900), w = r.range(30, 160) * (1 + (y - WATER_Y) / 200);
@@ -340,17 +342,17 @@ export function build({ uid }) {
   const t1 = cherryTree(r, P, {
     trunk, trunkW: [120, 46],
     limbs: [
-      { at: 6, angle: -0.42, len: 150, width: 44, depth: 6, spread: 0.5, gravity: 0.1 },
-      { at: 6, angle: -1.25, len: 120, width: 36, depth: 5, spread: 0.6 },
-      { at: 5, angle: -2.2, len: 110, width: 34, depth: 5, spread: 0.6 },
-      { at: 4, angle: -0.3, len: 110, width: 32, depth: 5, spread: 0.45, gravity: -0.2 },
-      { at: 3, angle: -2.6, len: 90, width: 26, depth: 4, spread: 0.6 },
+      { at: 6, angle: -0.42, len: 175, width: 44, depth: 5, spread: 0.55, gravity: 0.1 },
+      { at: 6, angle: -1.25, len: 140, width: 36, depth: 5, spread: 0.6 },
+      { at: 5, angle: -2.2, len: 130, width: 34, depth: 4, spread: 0.65 },
+      { at: 4, angle: -0.3, len: 130, width: 32, depth: 4, spread: 0.5, gravity: -0.2 },
+      { at: 3, angle: -2.6, len: 110, width: 26, depth: 4, spread: 0.6 },
     ],
   });
   const t2 = cherryTree(r, P, {
     limbs: [
-      { xy: [1990, 40], angle: Math.PI - 0.12, len: 150, width: 46, depth: 6, spread: 0.5, gravity: -0.1 },
-      { xy: [1990, 200], angle: Math.PI + 0.25, len: 100, width: 30, depth: 5, spread: 0.6 },
+      { xy: [1990, 40], angle: Math.PI - 0.12, len: 175, width: 46, depth: 5, spread: 0.55, gravity: -0.1 },
+      { xy: [1990, 200], angle: Math.PI + 0.25, len: 120, width: 30, depth: 4, spread: 0.6 },
     ],
     density: 0.95,
   });
@@ -375,7 +377,7 @@ export function build({ uid }) {
       { depth: 0.06, svg: sky },
       { depth: 0.14, svg: far },
       { depth: 0.3, svg: midb },
-      { depth: 0.3, canvas: 'pond' },
+      { depth: 0.3, canvas: 'pond', rect: [360, 750, 1600, 340] },
       { depth: 0.36, svg: midf, sprites: [{ x: 395 - 60, y: 905 - 0.8 * 250 - 14, w: 120, h: 100, markup: `<defs>${rad(`${P}-lg`, [[0, '#ffd27a', 0.7], [1, '#ffb347', 0]])}</defs><ellipse cx="60" cy="50" rx="60" ry="50" fill="url(#${P}-lg)"/>`, cls: 'scn-flicker' }] },
       { depth: 0.6, svg: near },
       { depth: 0.85, canvas: 'fx' },

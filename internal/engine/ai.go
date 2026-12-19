@@ -360,10 +360,6 @@ func (s *Search) prior(b *Board, p int, c Color) float32 {
 					v += 0.1
 				}
 			}
-		default:
-			if opening && n >= 13 && stones < 8 {
-				v -= 0.05
-			}
 		}
 	}
 	// local fights: near other stones
@@ -373,6 +369,14 @@ func (s *Search) prior(b *Board, p int, c Color) float32 {
 		if col := b.color[p+d]; col == Black || col == White {
 			near = true
 			break
+		}
+	}
+	// Random playouts overvalue the centre; in the opening of the larger
+	// boards keep away from it unless there is contact.
+	if n >= 13 && line >= 4 && !near && stones < n*n/8 {
+		v -= 0.08
+		if stones < n*n/16 {
+			v -= 0.07
 		}
 	}
 	if near {

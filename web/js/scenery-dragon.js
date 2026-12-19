@@ -119,7 +119,7 @@ function scalePattern(c) {
 
 class Dragon {
   constructor() {
-    this.th = -0.6;
+    this.th = -1.0;
     this.speed = 0.085;
     this.pattern = null;
     this.glow = glowSprite('#9ff6ee', 128);
@@ -369,17 +369,22 @@ class Dragon {
     c.translate(p[0], p[1]);
     c.rotate(ang);
     c.scale(1.25, 1.25 * bs);
-    // mane (behind head)
-    for (let k = 0; k < 12; k++) {
-      const s = k / 11;
-      const len = 90 + Math.sin(k * 2.1) * 30;
-      c.strokeStyle = k % 3 === 0 ? '#e8743a' : k % 3 === 1 ? '#c2412f' : '#f1d9a0';
-      c.lineWidth = 7 - s * 3;
-      c.lineCap = 'round';
+    // mane (behind head): flame-shaped locks that ripple in the wind
+    for (let k = 0; k < 13; k++) {
+      const s0 = k / 12;
+      const len = 100 + Math.sin(k * 2.1) * 34;
+      const y0 = -26 + s0 * 46;
+      const wob = Math.sin(t * 2.1 + k * 0.8);
+      const ex = -len - 20, ey = y0 * 1.6 + 10 + wob * 18;
+      const mx = -len * 0.5, my = y0 * 1.2 - 12 + Math.sin(t * 2.5 + k) * 10;
+      const th = 9 - s0 * 3;
+      c.fillStyle = k % 3 === 0 ? '#e8743a' : k % 3 === 1 ? '#b8322a' : '#f1d9a0';
       c.beginPath();
-      c.moveTo(-6, -24 + s * 44);
-      c.bezierCurveTo(-40, -40 + s * 40 + Math.sin(t * 2 + k) * 10, -80, -50 + s * 70 + Math.sin(t * 2.3 + k) * 16, -len - 30, -30 + s * 80 + Math.sin(t * 1.8 + k * 0.7) * 22);
-      c.stroke();
+      c.moveTo(-4, y0 - th);
+      c.quadraticCurveTo(mx, my - th, ex, ey);
+      c.quadraticCurveTo(mx + 10, my + th, -4, y0 + th);
+      c.closePath();
+      c.fill();
     }
     // antlers
     c.strokeStyle = '#e9dcb4';
@@ -577,7 +582,6 @@ export function build({ uid }) {
   </defs>`;
   sky += `<rect x="-50" y="-50" width="${W + 100}" height="${H + 100}" fill="url(#${P}-sky)"/>`;
   sky += `<ellipse cx="960" cy="380" rx="900" ry="420" fill="url(#${P}-glow)"/>`;
-  sky += `<text x="960" y="700" font-family="Brush JP" font-size="760" text-anchor="middle" fill="#7ff0e0" opacity="0.045">龍</text>`;
   // swirling storm clouds (spiral arms)
   let sw = '';
   for (let k = 0; k < 4; k++) {
@@ -633,7 +637,7 @@ export function build({ uid }) {
       { depth: 0.05, canvas: 'sky' },
       { depth: 0.12, svg: far },
       { depth: 0.25, svg: peaks },
-      { depth: 0.35, canvas: 'dragon' },
+      { depth: 0.35, canvas: 'dragon', maxPix: 5.5e6 },
       { depth: 0.5, svg: sea, sprites: [bandSprite(11, 880, 0.8)] },
       { depth: 0.6, canvas: 'fx' },
     ],

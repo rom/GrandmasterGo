@@ -111,7 +111,7 @@ export function pluck(eng, out, t, ev) {
   const art = ev.art || '';
   const vel = ev.vel ?? 0.8;
   const damp = art.includes(',') ? Math.min(ev.dur || 0.25, 0.25) : ev.dur;
-  const src = playBuffer(eng, out, t, buf, { gain: Math.pow(vel, 1.4) * P.level * (ev.gain ?? 1), pan: ev.pan, dur: damp ? Math.max(damp, 0.12) : undefined });
+  const src = playBuffer(eng, out, t, buf, { gain: Math.pow(vel, 1.4) * P.level * (ev.gain ?? 1) * (0.94 + Math.random() * 0.06), pan: ev.pan, rate: 1 + (Math.random() - 0.5) * 0.003, dur: damp ? Math.max(damp, 0.12) : undefined });
   const d = src.detune;
   const len = Math.min(damp || buf.duration, 3);
   if (art.includes('u')) { d.setValueAtTime(-P.bend, t); d.setTargetAtTime(0, t + 0.05, 0.04); }

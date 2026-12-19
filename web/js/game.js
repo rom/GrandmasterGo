@@ -265,7 +265,7 @@ export class Match {
     const captured = r.captured;
     if (captured.length) {
       setTimeout(() => audio?.sfx?.('capture', { variant: captured.length }), 140);
-      if (captured.length >= 3) this.app.scenery?.pulse?.('capture');
+      this.app.scenery?.pulse?.('capture', this.screenPoint(x, y));
       if (this.isAI(c)) this.say(c, 'capture');
       if (this.isAI(opp(c))) { this.say(opp(c), 'captured'); this.characters[opp(c)]?.act?.('gasp'); }
     }
@@ -275,6 +275,7 @@ export class Match {
     const ataris = groupsInAtari(st.board, this.n, opp(c));
     if (ataris.length && !captured.length) {
       setTimeout(() => audio?.sfx?.('atari'), 120);
+      if (ataris.some((g) => g.stones.length >= 3)) this.app.scenery?.pulse?.('atari');
       if (this.isAI(c) && !this.isAI(opp(c))) this.say(c, 'atari');
       if (!this.isAI(opp(c)) && this.mode !== 'demo') {
         const big = ataris.reduce((a, g) => Math.max(a, g.stones.length), 0);
@@ -284,6 +285,14 @@ export class Match {
     this.saveProgress();
     this.nextTurn();
     return true;
+  }
+
+  /** Approximate position of a board point on screen, relative to the stage. */
+  screenPoint(x, y) {
+    const r = document.getElementById('board')?.getBoundingClientRect();
+    if (!r || !r.width) return undefined;
+    const s = Math.min(r.width, r.height) * 0.9;
+    return { x: r.left + r.width / 2 + ((x + 0.5) / this.n - 0.5) * s, y: r.top + r.height / 2 + ((y + 0.5) / this.n - 0.5) * s };
   }
 
   doPass(c) {
@@ -562,7 +571,9 @@ export class Match {
         dead: res.resign ? [] : (this.dead || []), seconds: info.seconds,
       };
     }
-    this.app.audio?.sfx?.(winner && (!this.vsAI || winner === this.human) ? 'win' : 'lose');
+    const good = winner && (!this.vsAI || winner === this.human);
+    this.app.audio?.sfx?.(good ? 'win' : 'lose');
+    this.app.scenery?.pulse?.(good ? 'win' : 'lose');
     await this.app.onMatchOver(info);
   }
 

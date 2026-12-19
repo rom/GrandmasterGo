@@ -20,7 +20,7 @@ const L = (i, s, o = {}) => ({ i, s, ...o });
 export const TRACK_DATA = {
   /* ------------------------------------------------------------ menu */
   menu: {
-    bpm: 66, beats: 4, sub: 2, key: 62, scale: 'yo', gain: 1, reverb: 0.4, swing: 0.04,
+    bpm: 66, beats: 4, sub: 2, key: 62, scale: 'yo', gain: 1.27, reverb: 0.4, swing: 0.04,
     motifs: {
       A: '3a:4 4:2 5:2 | 4~:6 3:2 | 2:3 3:1 1:4 | 0~:8',
       B: '5:2 6:2 7:4 | 6:2 5:2 4~:4 | 5:2 4:2 3:2 2:2 | 3~:8',
@@ -47,7 +47,7 @@ export const TRACK_DATA = {
 
   /* ----------------------------------------------------------- intro */
   intro: {
-    bpm: 80, beats: 4, sub: 4, key: 50, scale: 'in', gain: 1, reverb: 0.5, tempoLift: 0,
+    bpm: 80, beats: 4, sub: 4, key: 50, scale: 'in', gain: 1.25, reverb: 0.5, tempoLift: 0,
     motifs: {
       CALL: '5a:4 4:2 5:2 7~:8 | 7:2 6:2 5:4 4:4 5:4 | 4:2 3:2 2:4 3~:8 | 3~v:16',
       GL: '0>10:16 | 10~:16',
@@ -69,8 +69,8 @@ export const TRACK_DATA = {
           L('shime', '................ ................ 3.3.3.3.4.4.4.4. 5454545465656r9r', { pan: 0.1 }),
         ] },
         climax: { lines: [
-          L('gong', '9............... ................ ................ ................'),
-          L('odaiko', '9.......9....... 9.......9...9.9. 9.......9....... 9...9...9.9.9...'),
+          L('gong', '9............... ................ ................ ................', { gain: 0.7 }),
+          L('odaiko', '9.......9....... 9.......9...9.9. 9.......9....... 9...9...9.9.9...', { gain: 0.8 }),
           L('taiko', '..7.5.7...7.5.7. ..7.5.7.7.7.5r.. ..7.5.7...7.5.7. 7.7.7.7.r.r.9...', { pan: -0.35 }),
           L('taiko', '....6.......6... ....6.......6.5. ....6.......6... ....6...9.9.9...', { pan: 0.35 }),
           L('ka', '....7.......7... ....7.......7... ....7.......7... ....7.......7...', { pan: 0.4 }),
@@ -91,7 +91,7 @@ export const TRACK_DATA = {
 
   /* ---------------------------------------------- garden – Haru, super easy */
   garden: {
-    bpm: 100, beats: 4, sub: 2, key: 67, scale: 'yo', gain: 0.95, reverb: 0.32, swing: 0.1,
+    bpm: 100, beats: 4, sub: 2, key: 67, scale: 'yo', gain: 1.54, reverb: 0.32, swing: 0.1,
     motifs: {
       A: '0:1 1:1 2:2 3:2 2:2 | 4:2 3:1 2:1 3:4 | 2:1 3:1 4:2 5:2 4:2 | 3:2 2:2 0:4',
       B: '5:2 5:1 6:1 7:2 5:2 | 6:2 5:1 4:1 3:4 | 4:2 3:2 2:1 1:1 2:2 | 0~:8',
@@ -122,7 +122,7 @@ export const TRACK_DATA = {
 
   /* ---------------------------------------------- korean – Min-ji, easy */
   korean: {
-    bpm: 72, beats: 4, sub: 3, key: 55, scale: 'pyeongjo', gain: 1, reverb: 0.3,
+    bpm: 72, beats: 4, sub: 3, key: 55, scale: 'pyeongjo', gain: 1.12, reverb: 0.3,
     motifs: {
       A: '2:3 3:2 2:1 1~:6 | 0:2 1:1 2:3 3^~:6',
       B: '5:3 4:3 5:2 4:1 3v:3 | 2:3 3:2 2:1 1~:6',
@@ -156,7 +156,7 @@ export const TRACK_DATA = {
 
   /* ---------------------------------------------- castle – Akane, normal */
   castle: {
-    bpm: 54, beats: 4, sub: 2, key: 64, scale: 'in', gain: 1, reverb: 0.55,
+    bpm: 54, beats: 4, sub: 2, key: 64, scale: 'in', gain: 1.38, reverb: 0.55,
     motifs: {
       A: '3^:6 4:2 | 5~:8 | 4:4 3:2 2:2 | 3~:8',
       B: '5:4 6:2 5:2 | 7^~:8 | 6:2 5:2 4:4 | 3~v:8',
@@ -191,7 +191,7 @@ export const TRACK_DATA = {
 
   /* ---------------------------------------------- chinese – Wei, hard */
   chinese: {
-    bpm: 84, beats: 4, sub: 4, key: 62, scale: 'gong', gain: 0.95, reverb: 0.38,
+    bpm: 84, beats: 4, sub: 4, key: 62, scale: 'gong', gain: 1.58, reverb: 0.38,
     motifs: {
       A: '4a:4 5:2 4:2 2:4 4:4 | 5:6 7:2 5~:8 | 4:2 5:2 4:2 2:2 1:4 2:4 | 0~:16',
       B: '7:4 8:2 7:2 5:8 | 4:2 5:2 7:4 8t:8 | 9:4 8:2 7:2 5:4 4:4 | 5~:16',
@@ -231,7 +231,7 @@ export const TRACK_DATA = {
 
   /* ---------------------------------------------- japanese – Kage, super hard */
   japanese: {
-    bpm: 60, beats: 4, sub: 2, key: 62, scale: 'miyako', gain: 1.05, reverb: 0.5, human: 0.012,
+    bpm: 60, beats: 4, sub: 2, key: 62, scale: 'miyako', gain: 1.31, reverb: 0.5, human: 0.012,
     motifs: {
       S1: '3a:6 4:2 | 3~v:8 | r:8 | r:8',
       S2: '5a:4 4:2 3:2 | 1~:8 | 2:4 1:2 0:2 | 0~v:8',
@@ -267,7 +267,7 @@ export const TRACK_DATA = {
 
   /* ---------------------------------------------- dragon – Ryujin, insane */
   dragon: {
-    bpm: 104, beats: 4, sub: 4, key: 45, scale: 'iwato', gain: 0.9, reverb: 0.42, tempoLift: 0.06,
+    bpm: 104, beats: 4, sub: 4, key: 45, scale: 'iwato', gain: 0.82, reverb: 0.42, tempoLift: 0.06,
     motifs: {
       F1: '5a:8 6:4 5:4 | 8^~:16 | 7:4 6:4 5:4 3:4 | 5~v:16',
       F2: '8a:4 9:4 8:4 7:4 | 6~:8 5:8 | 3:4 5:4 6:4 7:4 | 5~:16',
@@ -309,20 +309,20 @@ export const TRACK_DATA = {
 
   /* ---------------------------------------------- victory stinger */
   victory: {
-    bpm: 92, beats: 4, sub: 4, key: 60, scale: 'gong', gain: 1, reverb: 0.45, tempoLift: 0,
+    bpm: 92, beats: 4, sub: 4, key: 60, scale: 'gong', gain: 1.26, reverb: 0.45, tempoLift: 0,
     motifs: {
       KG: '0>10:8 9:2 10:6 | 12:4 10:4 9:4 7:4 | 9:4 7:2 5:2 7:8 | 5+10:16',
       FL: 'r:8 7a:4 9:4 | 10~:16 | 9:4 10:2 12:2 11:4 9:4 | 10~:16',
     },
     layers: {
-      koto: { type: 'melody', inst: 'koto', oct: 0, vel: 0.9, pan: -0.15 },
+      koto: { type: 'melody', inst: 'koto', oct: 0, vel: 0.8, pan: -0.15 },
       flute: { type: 'melody', inst: 'dizi', oct: 0, vel: 0.8, pan: 0.2 },
       drone: { type: 'drone', kind: 'warm', oct: -1, vel: 0.6 },
       drums: { type: 'perc', patterns: {
-        sting: { lines: [L('taiko', '9...9...9.9.9... 9.......5.5.9... 9...5...9...5... 9...............'),
-          L('odaiko', '9............... ................ ................ 9...............'),
-          L('gong', '................ ................ ................ 8...............'),
-          L('bell', '................ ................ ................ 7...............'),
+        sting: { lines: [L('taiko', '9...9...9.9.9... 9.......5.5.9... 9...5...9...5... 9...............', { gain: 0.8 }),
+          L('odaiko', '9............... ................ ................ 9...............', { gain: 0.7 }),
+          L('gong', '................ ................ ................ 8...............', { gain: 0.7 }),
+          L('bell', '................ ................ ................ 7...............', { gain: 0.7 }),
           L('gong', '................ ................ 9............... ................', { voice: 'swell', len: 16 })] },
       } },
       arp: { type: 'ostinato', inst: 'koto', oct: -1, vel: 0.28, pan: 0.3, patterns: { p: '0:4 4:4 7:4 4:4' } },
@@ -338,7 +338,7 @@ export const TRACK_DATA = {
 
   /* ---------------------------------------------- defeat stinger */
   defeat: {
-    bpm: 60, beats: 4, sub: 2, key: 57, scale: 'in', gain: 1, reverb: 0.5, tempoLift: 0,
+    bpm: 60, beats: 4, sub: 2, key: 57, scale: 'in', gain: 1.26, reverb: 0.5, tempoLift: 0,
     motifs: {
       SH: '5a:4 4:2 3:2 | 1~v:8 | 0~v:8',
       KO: '7:2 5:2 4:2 3:2 | 1:4 0:4 | -5:8',
@@ -360,7 +360,7 @@ export const TRACK_DATA = {
 
   /* ---------------------------------------------- demo / attract mode */
   demo: {
-    bpm: 60, beats: 4, sub: 2, key: 65, scale: 'yo', gain: 1, reverb: 0.45, swing: 0.05,
+    bpm: 60, beats: 4, sub: 2, key: 65, scale: 'yo', gain: 1.48, reverb: 0.45, swing: 0.05,
     motifs: {
       M: '0:2 2:2 3:4 | 4:2 3:2 2:4 | 3:2 2:1 1:1 0:4 | -1:2 0~:6',
       N: '4a:6 3:2 | 5~:8 | 4:4 3:2 2:2 | 3~v:8',

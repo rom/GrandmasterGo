@@ -165,7 +165,7 @@ export default function haru(p) {
       <path d="M300 630C268 640 248 690 242 760C238 800 240 830 246 850C262 862 290 860 304 848C304 800 306 740 312 690Z" fill="url(#${p}samueD)" stroke="${line}" stroke-width="2.6"/>
       ${brushes([[[[262, 700], [256, 770], [260, 840]], 5, { a: 0.1, b: 0.3 }]], '#353840', 0.45)}
       <g data-part="foreR">
-        <path d="M240 826C270 806 310 790 344 782L356 836C320 846 284 860 256 872Z" fill="url(#${p}samueD)" stroke="${line}" stroke-width="2.6"/>
+        <path d="M244 822C276 800 312 786 344 780C352 798 356 818 356 836C320 848 286 862 258 874C238 868 234 840 244 822Z" fill="url(#${p}samueD)" stroke="${line}" stroke-width="2.6"/>
         ${brushes([[[[262, 830], [300, 814], [336, 802]], 4, { a: 0.1, b: 0.2 }]], '#a9aeb8', 0.4)}
         <path d="M336 780C350 778 362 808 360 838L344 842C338 820 334 800 336 780Z" fill="#4a4d55" stroke="${line}" stroke-width="2"/>
         <g data-part="handR">
