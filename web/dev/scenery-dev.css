@@ -1,0 +1,13 @@
+html, body { margin: 0; height: 100%; background: #000; color: var(--c-text); font-family: var(--font-body); overflow: hidden; }
+#bg { position: fixed; inset: 0; }
+#board { position: fixed; left: 50%; top: 50%; width: min(80vmin, 90vw); height: min(80vmin, 90vw); transform: translate(-50%, -50%);
+  background: rgba(220, 175, 105, 0.82); border-radius: 0.4em; box-shadow: 0 1em 3em rgba(0,0,0,.6);
+  background-image: linear-gradient(rgba(40,25,10,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(40,25,10,.7) 1px, transparent 1px);
+  background-size: calc(100% / 19) calc(100% / 19); background-position: calc(50% / 19) calc(50% / 19); }
+#board[hidden] { display: none; }
+#panel { position: fixed; left: .5em; top: .5em; display: flex; flex-direction: column; gap: .35em; z-index: 5; max-width: 96vw; }
+#panel > div { display: flex; flex-wrap: wrap; gap: .3em; }
+#panel button { font: inherit; font-size: .8em; padding: .3em .6em; border-radius: .4em; border: 1px solid var(--c-line); background: var(--c-panel); color: var(--c-text); cursor: pointer; }
+#panel button.on { background: var(--c-accent); }
+#info { font-size: .75em; color: var(--c-muted); background: var(--c-panel); padding: .2em .5em; border-radius: .4em; }
+body.shot #panel { display: none; }

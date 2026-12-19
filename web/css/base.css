@@ -1,0 +1,26 @@
+/* Grandmaster Go – design tokens shared by every module.
+ * Themes override these on <html data-theme="…">; see css/style.css. */
+:root {
+  --c-bg: #0d0b0a;
+  --c-panel: rgba(20, 14, 10, 0.82);
+  --c-panel-2: rgba(38, 26, 18, 0.9);
+  --c-line: rgba(232, 196, 120, 0.28);
+  --c-text: #f4ead8;
+  --c-muted: #bfae92;
+  --c-accent: #c8372d;      /* vermilion lacquer */
+  --c-accent-2: #e8c478;    /* gold leaf */
+  --c-ok: #6fbf73;
+  --c-danger: #e0574b;
+  --c-ink: #14110f;
+  --c-paper: #f3e9d2;
+  --font-display: 'Cinzel', 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-brush-jp: 'Brush JP', 'Brush CN', serif;
+  --font-brush-cn: 'Brush CN', 'Brush JP', serif;
+  --font-brush-kr: 'Brush KR', serif;
+  --radius: 0.7em;
+  --shadow: 0 0.6em 2.4em rgba(0, 0, 0, 0.55);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  /* fluid base size: phones ~14px, laptops ~16-18px, 4K TVs ~36px */
+  font-size: clamp(14px, calc(0.55vmin + 0.55vw + 4px), 44px);
+}

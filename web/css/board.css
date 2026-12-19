@@ -1,0 +1,16 @@
+/* Grandmaster Go – board renderers (2D canvas / 3D WebGL). */
+.gmgo-board-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  background: transparent;
+}
+.gmgo-board-3d { cursor: default; }
+.gmgo-board-3d.is-orbiting { cursor: grabbing; }

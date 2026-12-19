@@ -1,0 +1,4 @@
+/* Grandmaster Go – animated masters. The SVG fills its container. */
+.gm-char { display: block; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.gm-char--portrait { overflow: hidden; }
+.gm-char--full { overflow: visible; }

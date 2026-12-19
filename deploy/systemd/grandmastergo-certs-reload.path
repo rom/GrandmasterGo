@@ -1,0 +1,11 @@
+# Reloads Grandmaster Go when its TLS certificate changes (e.g. after a Let's
+# Encrypt renewal). Enable with:  systemctl enable --now grandmastergo-certs-reload.path
+[Unit]
+Description=Watch the Grandmaster Go TLS certificate for changes
+
+[Path]
+PathChanged=/etc/grandmastergo/tls/fullchain.pem
+Unit=grandmastergo-certs-reload.service
+
+[Install]
+WantedBy=multi-user.target

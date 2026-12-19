@@ -1,0 +1,50 @@
+{
+  "skip": "Skip ▸ Esc · tap",
+  "continue": "Continue ▸",
+  "intro": {
+    "title": "Grandmaster Go",
+    "tagline": "The Way of the Stone",
+    "press": "Press any key",
+    "lines": [
+      "In the beginning there was an empty board… and a single stone.",
+      "Black and white, heaven and earth – the oldest game beneath the sky.",
+      "Six masters guard the path, from the temple garden to the castle walls.",
+      "Each one stronger than the last. Each one a door.",
+      "And beyond the last door, in the storm above the sea… the Dragon Sage waits."
+    ]
+  },
+  "match": {
+    "begin": "Begin!",
+    "challenger": "Your opponent"
+  },
+  "victory": {
+    "title": "Victory",
+    "margin": "Won by {margin} points",
+    "resign": "Won by resignation",
+    "score": "Score {score}",
+    "rank": "New Top 10 entry – rank #{rank}!"
+  },
+  "defeat": {
+    "title": "Defeat",
+    "margin": "Lost by {margin} points",
+    "resign": "Lost by resignation",
+    "encourage": [
+      "Lose your first fifty games as quickly as possible. You are on your way.",
+      "Every master was once a beginner. Set up the stones again.",
+      "The board remembers nothing. Try again.",
+      "Fall seven times, stand up eight.",
+      "A defeat studied is worth ten victories."
+    ]
+  },
+  "finale": {
+    "title": "Grandmaster",
+    "subtitle": "All six masters bow before you",
+    "lines": [
+      "From the temple garden to the storm above the sea, you have walked the whole path.",
+      "The masters bow – the novice, the scholar, the lady, the sage and the ronin.",
+      "Then you are ready to see my true form.",
+      "The Dragon rises, and the heavens carry your name.",
+      "You are the Grandmaster of heaven and earth."
+    ]
+  }
+}

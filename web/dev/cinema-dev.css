@@ -1,0 +1,8 @@
+html, body { margin: 0; height: 100%; background: #0d0b0a; color: var(--c-text); font-family: var(--font-body); overflow: hidden; }
+#scenery { position: fixed; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: 3em; color: rgba(255,255,255,.25); }
+#film { position: fixed; inset: 0; pointer-events: none; }
+.dev-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; display: flex; flex-wrap: wrap; gap: .4em; align-items: center; padding: .5em; background: var(--c-panel); border-top: 1px solid var(--c-line); }
+.dev-bar.hide { display: none; }
+.dev-bar h1 { font-family: var(--font-display); font-size: 1.1em; margin: 0 .6em 0 0; color: var(--c-accent-2); }
+.dev-bar button { font: inherit; font-size: .8em; background: #2a1d14; color: var(--c-text); border: 1px solid var(--c-line); border-radius: .4em; padding: .25em .6em; cursor: pointer; }
+#log { font-size: .75em; color: var(--c-muted); }

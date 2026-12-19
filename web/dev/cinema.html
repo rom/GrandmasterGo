@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandmaster Go – cinema (dev)</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/characters.css">
+<link rel="stylesheet" href="../css/cinema.css">
+<link rel="stylesheet" href="cinema-dev.css">
+<script type="module" src="cinema.js"></script>
+</head>
+<body>
+<div id="scenery"></div>
+<div id="film"></div>
+<header class="dev-bar" id="bar">
+  <h1>Cinema</h1>
+  <label>Lang <select id="lang"><option value="en">English</option><option value="sv">Svenska</option></select></label>
+  <label><input type="checkbox" id="anim" checked> animations</label>
+  <label><input type="checkbox" id="stubScenery"> stub scenery</label>
+  <label>Master <select id="master"></select></label>
+  <button data-play="intro">Intro</button>
+  <button data-play="match">Match intro</button>
+  <button data-play="victory">Victory</button>
+  <button data-play="defeat">Defeat</button>
+  <button data-play="finale">Finale</button>
+  <span id="log"></span>
+</header>
+</body>
+</html>

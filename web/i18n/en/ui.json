@@ -1,0 +1,110 @@
+{
+  "a11y": { "board": "Go board" },
+  "common": { "close": "Close", "back": "Back", "cancel": "Cancel", "ok": "OK", "loading": "Loading…", "you": "You" },
+  "menu": {
+    "label": "Main menu", "continue": "Continue game", "campaign": "Path of the Masters", "free": "Free play",
+    "local": "Two players", "demo": "Demo", "top10": "Top 10", "settings": "Settings", "help": "Help",
+    "exitArcade": "Exit to arcade", "exit": "Exit"
+  },
+  "title": {
+    "tagline": "Six masters. One board. The oldest game in the world.",
+    "holdEsc": "Hold Esc to leave the arcade",
+    "keys": "{help}: help · F: full screen"
+  },
+  "difficulty": { "super-easy": "Super easy", "easy": "Easy", "normal": "Normal", "hard": "Hard", "super-hard": "Super hard", "insane": "Insane" },
+  "color": { "black": "Black", "white": "White", "random": "Nigiri (random)" },
+  "campaign": {
+    "title": "Path of the Masters",
+    "intro": "Beat each master to unlock the next. Masters beaten: {n} of 6.",
+    "locked": "Beat the previous master", "beaten": "Beaten", "challenge": "Challenge", "begin": "Bow and begin"
+  },
+  "setup": {
+    "titleFree": "Free play", "titleLocal": "Two players on one device", "opponent": "Opponent", "size": "Board size",
+    "mastersChoice": "Master's choice ({n}×{n})", "color": "Your stones", "rules": "Rules", "komi": "Komi", "handicap": "Handicap stones",
+    "none": "None", "scoring": "Scoring", "ko": "Ko rule", "suicide": "Suicide allowed", "hcomp": "Handicap compensation",
+    "blackName": "Black player", "whiteName": "White player", "scenario": "Scenario", "auto": "The master's own", "start": "Start"
+  },
+  "rules": {
+    "japanese": { "name": "Japanese", "short": "JP", "desc": "Territory scoring: empty points you surround plus prisoners. Komi 6.5. Simple ko, no suicide." },
+    "chinese": { "name": "Chinese", "short": "CN", "desc": "Area scoring: your stones plus surrounded points. Komi 7.5. Positional superko, no suicide; White gets one point per handicap stone." },
+    "korean": { "name": "Korean", "short": "KR", "desc": "Territory scoring like the Japanese rules, komi 6.5." },
+    "aga": { "name": "AGA", "short": "AGA", "desc": "American Go Association: area scoring (equivalent to territory with pass stones), komi 7.5, situational superko, handicap compensation N−1." },
+    "new-zealand": { "name": "New Zealand", "short": "NZ", "desc": "Area scoring, komi 7, situational superko, multi-stone suicide allowed." },
+    "ing": { "name": "Ing (SST)", "short": "Ing", "desc": "Area scoring (fill-in counting), komi 8, superko, suicide of several stones allowed, compensation N." },
+    "tromp-taylor": { "name": "Tromp–Taylor", "short": "TT", "desc": "The logical rules: area scoring, positional superko, suicide allowed, komi 7.5." },
+    "stones": { "name": "Stone scoring", "short": "Stones", "desc": "The ancient way: only stones on the board count. No komi by default." },
+    "custom": { "name": "Custom", "short": "Custom", "desc": "Your own combination of scoring, ko and suicide rules." }
+  },
+  "scoring": { "territory": "Territory", "area": "Area", "stones": "Stones" },
+  "ko": { "simple": "Simple ko", "positional": "Positional superko", "situational": "Situational superko" },
+  "hcomp": { "none": "None", "n": "N points", "n-1": "N−1 points" },
+  "hud": {
+    "captures": "Captures", "actions": "Game actions", "pass": "Pass", "undo": "Undo", "hint": "Hint", "estimate": "Estimate",
+    "view": "2D / 3D", "menu": "Menu", "thinking": "Thinking…", "toPlay": "To play", "move": "Move {n}", "komi": "komi {k}", "handicap": "{n} handicap"
+  },
+  "illegal": {
+    "occupied": "There is already a stone there.", "suicide": "Suicide: that stone would have no liberties.",
+    "ko": "Ko! You cannot retake immediately – play elsewhere first.", "superko": "Superko: that would repeat an earlier position.",
+    "outside": "That is outside the board.", "over": "The game is over."
+  },
+  "toast": {
+    "atari": "Atari! {n} stones have a single liberty.", "pass": "{who} passes.", "hintThinking": "Consulting the masters…",
+    "hintPass": "The masters suggest passing.", "hint": "Suggested: {move} ({p}% to win)", "estimate": "{who} is ahead by about {margin}.",
+    "estimateEven": "The game looks even.", "sgfSaved": "Game record saved (SGF).", "musicOn": "Music on", "musicOff": "Music off"
+  },
+  "confirm": {
+    "title": "Are you sure?", "pass": "Pass your turn? If your opponent passes too, the game ends and is counted.",
+    "resign": "Resign this game?", "quit": "Leave this game? It is saved and you can continue later."
+  },
+  "demo": { "banner": "DEMO", "press": "Press any key or tap to play", "result": "Demo game over: {result}" },
+  "top10": {
+    "title": "Top 10", "all": "All", "name": "Name", "score": "Score", "level": "Level", "board": "Board", "result": "Result", "date": "Date",
+    "disabled": "The top-10 lists are disabled on this server.", "empty": "No games yet. Beat a master to be the first!",
+    "offline": "The top-10 list could not be loaded.", "how": "Win against a master to score. Harder masters, bigger boards and larger wins score more; handicap you receive lowers the score."
+  },
+  "settings": {
+    "title": "Settings", "tabGame": "Game", "tabDisplay": "Display", "tabAudio": "Sound", "tabControls": "Controls", "tabLanguage": "Language",
+    "reset": "Reset", "difficulty": "Default difficulty", "boardSize": "Default board size", "rules": "Default rules", "color": "Default stones",
+    "aiSpeed": "AI thinking time", "aiSpeedHint": "Longer thinking makes the masters stronger.", "quotes": "Masters speak",
+    "confirmTouch": "Tap twice to place (touch)", "confirmTouchHint": "Avoids misplaced stones on small screens.",
+    "profile": "Player name", "progress": "Campaign", "resetProgress": "Reset progress", "resetProgressConfirm": "Forget which masters you have beaten?",
+    "progressReset": "Campaign progress reset.", "view": "View", "theme": "Colour theme", "accent": "Accent colour", "wood": "Board",
+    "boardColor": "Board tint", "boardColorHint": "Overrides the wood colour.", "lineColor": "Line colour", "stones": "Stones",
+    "scenario": "Background", "coords": "Coordinates", "moveNumbers": "Move numbers", "hover": "Preview stone under the pointer",
+    "animations": "Animations and films", "intro": "Opening film", "intro_always": "Always", "intro_once": "First time", "intro_never": "Never",
+    "fps": "Show frame rate", "music": "Music", "musicVolume": "Music volume", "sfxVolume": "Effects volume", "mute": "Mute everything",
+    "jukebox": "Listen", "jukeboxHint": "Every master has a theme of their own.", "pressKey": "Press a key…",
+    "keysHint": "Click a slot, then press the new key (Esc clears it). Each action has two slots.", "resetKeys": "Default keys",
+    "gamepad": "Gamepad", "gamepadHint": "D-pad moves, A places, B passes, X hint, Y 2D/3D, LB/RB rotate, Start pauses.",
+    "language": "Language", "resetAll": "Reset all settings", "resetAllConfirm": "Reset every setting to its default?"
+  },
+  "theme": { "lacquer": "Lacquer", "ink": "Ink & paper", "jade": "Jade", "sakura": "Sakura", "night": "Night", "contrast": "High contrast" },
+  "wood": { "kaya": "Kaya", "shin-kaya": "Shin-kaya (spruce)", "katsura": "Katsura", "bamboo": "Bamboo", "ebony": "Ebony", "jade": "Jade stone" },
+  "stones": { "classic": "Slate & shell", "yunzi": "Yunzi", "jade": "Jade", "glass": "Glass", "ink": "Ink" },
+  "action": {
+    "up": "Cursor up", "down": "Cursor down", "left": "Cursor left", "right": "Cursor right", "place": "Place stone / select",
+    "pass": "Pass", "undo": "Undo", "hint": "Hint", "estimate": "Score estimate", "view": "Switch 2D / 3D",
+    "rotateLeft": "Rotate camera left", "rotateRight": "Rotate camera right", "tiltUp": "Tilt camera up", "tiltDown": "Tilt camera down",
+    "zoomIn": "Zoom in", "zoomOut": "Zoom out", "resetCamera": "Reset camera", "coords": "Coordinates on/off",
+    "numbers": "Move numbers on/off", "pause": "Pause / back", "help": "Help", "fullscreen": "Full screen", "music": "Music on/off"
+  },
+  "help": {
+    "title": "Help", "tab_basics": "How to play", "tab_rules": "Rule sets", "tab_scoring": "Scoring", "tab_modes": "Game modes",
+    "tab_controls": "Controls", "tab_tips": "Tips & proverbs", "tab_about": "About", "currentKeys": "Your current keys"
+  },
+  "pause": { "title": "Paused", "resume": "Resume", "save": "Save record (SGF)", "resign": "Resign", "quit": "Main menu" },
+  "count": {
+    "title": "Counting", "instructions": "Click or tap a group to mark it dead or alive, then accept. Resume play if you disagree.",
+    "resume": "Resume play", "accept": "Accept", "territory": "Territory", "prisoners": "Prisoners", "stones": "Stones",
+    "komi": "Komi", "hcomp": "Handicap compensation", "total": "Total"
+  },
+  "result": {
+    "title": "Game over", "draw": "Jigo – a draw", "youWin": "Victory!", "youLose": "Defeat", "wins": "{who} wins",
+    "youByResign": "You win by resignation", "youByPoints": "You win by {margin} points",
+    "byResign": "{who} wins by resignation", "byPoints": "{who} wins by {margin} points", "jigo": "Both sides have the same score",
+    "points": "Points", "name": "Your name", "submit": "Enter the Top 10", "enterName": "Enter your name for the Top 10:",
+    "ranked": "You are number {rank} in the Top 10!", "notRanked": "Saved – but not high enough for the Top 10 this time.",
+    "submitError": "Could not save the score: {err}", "sgf": "Save SGF", "next": "Next master", "rematch": "Rematch", "menu": "Main menu"
+  },
+  "error": { "ai": "The AI could not start: {err}", "start": "The game could not start: {err}" }
+}

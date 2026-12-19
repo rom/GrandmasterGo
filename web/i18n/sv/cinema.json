@@ -1,0 +1,50 @@
+{
+  "skip": "Hoppa över ▸ Esc · tryck",
+  "continue": "Fortsätt ▸",
+  "intro": {
+    "title": "Grandmaster Go",
+    "tagline": "Stenens väg",
+    "press": "Tryck på valfri tangent",
+    "lines": [
+      "I begynnelsen fanns ett tomt bräde… och en enda sten.",
+      "Svart och vitt, himmel och jord – det äldsta spelet under himlen.",
+      "Sex mästare vaktar vägen, från tempelträdgården till slottsmurarna.",
+      "Var och en starkare än den förra. Var och en en port.",
+      "Och bortom den sista porten, i stormen över havet … väntar Drakvismannen."
+    ]
+  },
+  "match": {
+    "begin": "Börja!",
+    "challenger": "Din motståndare"
+  },
+  "victory": {
+    "title": "Seger",
+    "margin": "Vann med {margin} poäng",
+    "resign": "Vann på uppgivet parti",
+    "score": "Poäng {score}",
+    "rank": "Ny plats på topp 10 – plats {rank}!"
+  },
+  "defeat": {
+    "title": "Förlust",
+    "margin": "Förlorade med {margin} poäng",
+    "resign": "Förlorade på uppgivet parti",
+    "encourage": [
+      "Förlora dina första femtio partier så fort som möjligt. Du är på god väg.",
+      "Varje mästare var en gång nybörjare. Ställ upp stenarna igen.",
+      "Brädet minns ingenting. Försök igen.",
+      "Fall sju gånger, res dig åtta.",
+      "En studerad förlust är värd tio segrar."
+    ]
+  },
+  "finale": {
+    "title": "Stormästare",
+    "subtitle": "Alla sex mästare bugar för dig",
+    "lines": [
+      "Från tempelträdgården till stormen över havet har du vandrat hela vägen.",
+      "Mästarna bugar – novisen, studenten, damen, den vise och roninen.",
+      "Då är du redo att se min sanna skepnad.",
+      "Draken stiger, och himlen bär ditt namn.",
+      "Du är himmelens och jordens stormästare."
+    ]
+  }
+}

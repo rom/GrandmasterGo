@@ -1,0 +1,6 @@
+[Unit]
+Description=Reload the Grandmaster Go TLS certificate
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl reload grandmastergo.service

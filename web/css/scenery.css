@@ -1,0 +1,112 @@
+/* Grandmaster Go – scenario backgrounds (see js/scenery.js). */
+.scn-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0d0b0a;
+  contain: strict;
+}
+.scn-stage,
+.scn-scene {
+  position: absolute;
+  inset: 0;
+}
+.scn-stage {
+  transition: filter 1.1s var(--ease-out, ease-out);
+}
+.scn-layer {
+  position: absolute;
+  will-change: transform;
+}
+.scn-layer > svg:not(.scn-sprite),
+.scn-layer > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.scn-sprite {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+
+/* focus: calmer, darker scenery while a game is being played */
+.scn-focus .scn-stage {
+  filter: saturate(0.72) brightness(0.68) contrast(0.94);
+}
+.scn-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-out, ease-out);
+  background:
+    radial-gradient(ellipse 46% 50% at 50% 50%, rgba(8, 6, 5, 0.42) 0%, rgba(8, 6, 5, 0.28) 55%, rgba(8, 6, 5, 0) 100%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.35) 100%);
+}
+.scn-focus .scn-shade { opacity: 1; }
+
+.scn-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-size: 192px 192px;
+}
+.scn-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.scn-flash-gold { background: radial-gradient(ellipse at 50% 45%, rgba(255, 228, 150, 0.9), rgba(255, 190, 80, 0.35) 45%, rgba(255, 160, 60, 0) 75%); }
+.scn-flash-dark { background: radial-gradient(ellipse at 50% 50%, rgba(10, 12, 20, 0.2), rgba(5, 6, 12, 0.85) 80%); }
+.scn-flash-red { background: radial-gradient(ellipse at 50% 50%, rgba(200, 40, 30, 0) 45%, rgba(200, 40, 30, 0.55) 100%); }
+.scn-flash-white { background: radial-gradient(ellipse at 50% 20%, rgba(235, 240, 255, 0.95), rgba(190, 205, 255, 0.4) 70%); }
+
+/* ---- ambient sprite animations (compositor-only transforms/opacity) ---- */
+.scn-sway {
+  animation: scn-sway var(--scn-dur, 6s) ease-in-out var(--scn-delay, 0s) infinite alternate;
+}
+@keyframes scn-sway {
+  from { transform: rotate(-2.2deg); }
+  to { transform: rotate(2.2deg); }
+}
+.scn-sway-s {
+  animation: scn-sway-s var(--scn-dur, 7s) ease-in-out var(--scn-delay, 0s) infinite alternate;
+}
+@keyframes scn-sway-s {
+  from { transform: rotate(-0.8deg); }
+  to { transform: rotate(0.8deg); }
+}
+.scn-bob {
+  animation: scn-bob var(--scn-dur, 5s) ease-in-out var(--scn-delay, 0s) infinite alternate;
+}
+@keyframes scn-bob {
+  from { transform: translateY(-0.6%); }
+  to { transform: translateY(0.6%); }
+}
+.scn-flicker {
+  animation: scn-flicker var(--scn-dur, 3.2s) ease-in-out var(--scn-delay, 0s) infinite;
+}
+@keyframes scn-flicker {
+  0%, 100% { opacity: 0.85; }
+  30% { opacity: 1; }
+  45% { opacity: 0.78; }
+  60% { opacity: 0.95; }
+  80% { opacity: 0.82; }
+}
+.scn-breathe {
+  animation: scn-breathe var(--scn-dur, 9s) ease-in-out var(--scn-delay, 0s) infinite alternate;
+}
+@keyframes scn-breathe {
+  from { opacity: 0.55; transform: translateX(-1.5%); }
+  to { opacity: 1; transform: translateX(1.5%); }
+}
+.scn-paused .scn-sprite { animation-play-state: paused; }
+.scn-still .scn-sprite { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scn-sprite { animation: none !important; }
+  .scn-stage, .scn-shade { transition: none; }
+}

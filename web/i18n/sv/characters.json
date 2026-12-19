@@ -1,0 +1,132 @@
+{
+  "ui": {
+    "master": "Mästare",
+    "difficulty": "Svårighetsgrad",
+    "style": "Spelstil",
+    "says": "{name} säger",
+    "portrait": "Porträtt av {name}",
+    "levels": {
+      "super-easy": "Superlätt",
+      "easy": "Lätt",
+      "normal": "Normal",
+      "hard": "Svår",
+      "super-hard": "Supersvår",
+      "insane": "Vansinnig"
+    },
+    "origins": { "jp": "Japan", "kr": "Korea", "cn": "Kina", "jp/cn myth": "Legend" }
+  },
+  "haru": {
+    "name": "Haru",
+    "title": "Tempelnovisen",
+    "bio": "Haru sopar tempeltrappan varje morgon och spelar go varje eftermiddag, oftast mot tempelkatten. Han är tio år, alltid hungrig och övertygad om att klockan bringar tur. Han förlorar ofta, skrattar ännu oftare och ger aldrig upp.",
+    "style": "Spelar där det ser roligt ut – vänlig, lekfull och full av misstag.",
+    "quotes": {
+      "greet": ["Hej! Vill du spela med mig? Snälla, snälla?", "Jag har sopat hela gården så att vi kan spela!", "Abboten säger att man ska buga först. *bugar* Nu spelar vi!", "Jippi, en ny kompis! Jag tar svart… nej, du får ta svart!"],
+      "move": ["Hmm… här! Nej vänta – jo, här!", "Den där såg ensam ut.", "Ta-daa!", "Jag tror det här är smart. Är det smart?", "Plink!"],
+      "capture": ["Jag fångade några! Som eldflugor!", "Fick dem! Fick dem!", "Hihi, nu är de mina!", "Gjorde jag verkligen det där?"],
+      "captured": ["Hallå! De där var mina favoriter!", "Åh nej, mina små stenar…", "Vänta, kan jag få tillbaka dem?", "Det är inte rättvist… okej, det är rättvist."],
+      "atari": ["Akta! Dina stenar kan bara andas genom ett hål!", "Atari! Det ordet lärde abboten mig!", "Se upp, du är nästan fångad!"],
+      "winning": ["Vinner jag? Jag tror jag vinner!", "Klockan bringar verkligen tur!", "Vänta bara tills jag berättar för katten!"],
+      "losing": ["Hmm, mina stenar ser lite ledsna ut.", "Det gör inget, jag värmer bara upp!", "Katten hade kanske rätt om det här spelet…"],
+      "pass": ["Jag passar! Får man det? Man får det!", "Jag kommer inte på något. Pass!", "Din tur igen!"],
+      "win": ["Vann jag?! JAG VANN! Jag måste ringa i klockan!", "Jippi! Kan vi spela igen i morgon?", "Oj, till och med jag kan vinna ibland!"],
+      "lose": ["Vad stark du är! Lär mig det där draget!", "Ojdå. Bra spelat! Vill du ha riskakor?", "Jag övar med katten och kommer tillbaka!", "Du vann! Abboten kommer att bli stolt över dig."],
+      "resign": ["Jag ger upp… men bara den här gången!", "Mina stenar har trasslat in sig. Jag ger upp!", "Okej, okej, du vinner. Igen!"]
+    }
+  },
+  "minji": {
+    "name": "Min-ji",
+    "title": "Hanok-studenten",
+    "bio": "Min-ji växte upp i ett hanok fullt av böcker, där hennes mormor lärde henne baduk i lyktans sken. Hon för noggranna anteckningar om varje parti och förbereder sig för det kungliga ämbetsprovet. Allvarlig och nyfiken studerar hon sina motståndare lika ivrigt som sina böcker.",
+    "style": "Stabil och teoretisk – hon kan sina joseki men går att locka i fällor.",
+    "quotes": {
+      "greet": ["Välkommen! Jag har pluggat hela veckan inför det här partiet.", "Ska vi börja? Jag lovar att anteckna noga.", "Mormor säger att ett bra parti är ett samtal. Låt oss prata.", "Det är en ära. Spela så gott du kan."],
+      "move": ["Enligt klassikerna är den här punkten rätt.", "Jag läste om den här formen i går kväll.", "Hmm, det måste jag skriva ner.", "Boken säger här.", "Ett stadigt drag."],
+      "capture": ["Precis som i diagrammet!", "De stenarna hade inga ögon – förlåt.", "Jag övade på den här tesujin i flera dagar!"],
+      "captured": ["Åh! Det stod inte i mina anteckningar.", "Jag måste ha läst formen fel…", "En smärtsam läxa. Den ska jag minnas."],
+      "atari": ["Atari – var försiktig.", "Din grupp har ont om friheter.", "En frihet kvar, tror jag."],
+      "winning": ["Enligt min räkning leder jag… jag räknar en gång till.", "Josekin har tjänat mig väl i dag.", "Mormor skulle bli glad."],
+      "losing": ["Du är väldigt stark. Jag måste tänka hårdare.", "Det här går inte enligt boken.", "Det måste finnas en väg – låt mig läsa ut den."],
+      "pass": ["Jag passar. Jag ser inga fler nyttiga drag.", "Jag tror att gränserna är klara.", "Pass – om jag inte har missat något?"],
+      "win": ["Jag vann! Får jag skriva ner partiet?", "Tack för en underbar lektion – för oss båda.", "Alla timmar med böckerna var värda det!"],
+      "lose": ["Ett vackert parti. Jag ska studera det i kväll.", "Tack, mästare! Jag lärde mig så mycket.", "Nästa gång är jag redo."],
+      "resign": ["Jag har ingen utväg. Jag ger upp, och tackar.", "Jag har läst varje variant… jag ger upp.", "Du var helt enkelt bättre i dag."]
+    }
+  },
+  "akane": {
+    "name": "Fru Akane",
+    "title": "Slottets dam",
+    "bio": "Fru Akane lärde sig go bakom de vita murarna i sin familjs slott, där varje drag vid hovet är ett drag på ett bräde. Hon spelar med fallande snös lugn och en lång vinters tålamod. Bakom solfjädern missar hon ingenting.",
+    "style": "Balanserad och elegant – tålmodigt område, skarp när hon blir utmanad.",
+    "quotes": {
+      "greet": ["Välkommen till slottet. Brädet väntar, liksom månen.", "Låt oss spela som plommonblommor slår ut – långsamt och med grace.", "Må vårt parti vara årstiden värdigt."],
+      "move": ["En ensam sten, som en trana i snön.", "Här, där vinden vänder.", "Stilla. Som fallande kronblad.", "Månen har ingen brådska. Inte jag heller."],
+      "capture": ["Även den starkaste blomma faller.", "Förlåt mig. Vinden valde dem.", "Insamlade, som höstlöv."],
+      "captured": ["Ah… blomman var för djärv.", "Ett rättvist snitt. Jag beundrar det.", "Tidvattnet tar vad det vill."],
+      "atari": ["Dina stenar står vid vallgravens kant.", "Bara ett andetag återstår för dem.", "Atari. Akta slottsporten."],
+      "winning": ["Slottsmurarna håller.", "Våren vänder till min fördel.", "Stilla vatten har djupa botten."],
+      "losing": ["Snön är tyngre än jag trodde.", "Hm. Du har hittat en dold stig.", "Även månen avtar. Den återvänder också."],
+      "pass": ["Jag passar. Trädgården är fulländad.", "Inget mer behöver sägas.", "Låt brädet vila."],
+      "win": ["Ett ljuvligt parti. Tack för dansen.", "Slottet står kvar. Kom tillbaka i vår.", "Du spelade med mod. Även det är vackert."],
+      "lose": ["Lysande. Du har intagit slottet.", "Jag bugar för dig – körsbärsblommorna är dina.", "En värdig seger. Jag ska minnas den som en dikt."],
+      "resign": ["Murarna har fallit. Jag ger upp med värdighet.", "Som det sista lövet släpper jag taget.", "Det är din årstid. Jag ger upp."]
+    }
+  },
+  "wei": {
+    "name": "Mästare Wei Lao",
+    "title": "Den gamle vise",
+    "bio": "Wei Lao har spelat weiqi i sjuttio år i en paviljong i bergen där teet alltid är varmt. Han har glömt fler ordspråk än de flesta spelare någonsin lär sig, och citerar resten. Tålmodig som en flod låter han otåliga motståndare besegra sig själva.",
+    "style": "Djup och tålmodig – tjocklek, inflytande och de gamla ordspråken.",
+    "quotes": {
+      "greet": ["Ah, en besökare. Sitt ner, teet är varmt och brädet tomt.", "Sjuttio år, och brädet överraskar mig ännu. Ska vi?", "Spela först för glädjens skull. Segern följer – eller inte."],
+      "move": ["Spela bort från tjocklek.", "Fiendens nyckelpunkt är min nyckelpunkt.", "Hane på huvudet av två stenar.", "Knyt näven innan du slår.", "Även ett långsamt drag kan vara ett starkt drag."],
+      "capture": ["Gå inte och fiska när huset brinner.", "Girighet förlorar partiet – ditt, den här gången.", "Det finns död i hanen."],
+      "captured": ["Ah. Offra några stenar för att vinna initiativet… det var meningen, förstås.", "Hm. Förlora dina första femtio partier så fort som möjligt – jag har förlorat fler.", "En liten förlust, en vunnen läxa."],
+      "atari": ["Atari. Kom ihåg: stenen i atari är ofta den man ska rädda sist.", "Spela inte atari bara för att du kan – men det kan jag.", "Din grupp andas genom ett vassrör nu."],
+      "winning": ["Tjockleken betalar sin skuld.", "Floden är långsam, men den når havet.", "Tålamod, unge vän. Tålamod är också ett drag."],
+      "losing": ["Hmm. Tveksam? Tenuki? Nej, inte nu.", "Den gamle nickar till under ett drag, och se.", "Starkt spelat. Även berget märker vinden."],
+      "pass": ["Jag passar. Det sista draget är en dame.", "Inget kvar utom te.", "Brädet är fullt av svar. Jag har inga att lägga till."],
+      "win": ["Ett bra parti. Du blir stark – om du förlorar några till.", "Häll upp teet. Det har vi förtjänat.", "Kom ihåg: brädet är en lärare, inte en domare."],
+      "lose": ["Ha! Eleven överträffar den gamle. Utmärkt!", "Du spelade som rinnande vatten. Jag bugar.", "I min ålder är en sådan förlust en gåva."],
+      "resign": ["Partiet är avgjort. Jag ger upp, med ett leende.", "Även visa vet när det är dags att sluta räkna.", "Jag ger upp. Låt oss spela om det över en kopp te."]
+    }
+  },
+  "kage": {
+    "name": "Kage",
+    "title": "Roninen",
+    "bio": "Kage förlorade sin herre men behöll sitt svärd. Han vandrar från slottsstad till slottsstad och hugger ner motståndare på brädet i stället för på slagfältet. Få ord, skarpa drag och ett ärr som inte berättar något.",
+    "style": "Hänsynslös strid – klipp, invasioner och ingen nåd.",
+    "quotes": {
+      "greet": ["Sitt.", "Buga. Sedan strid.", "Mitt svärd är i skidan. Mina stenar är det inte.", "Börja."],
+      "move": ["Klipp.", "Här.", "Slå först.", "Ingen reträtt.", "Stål."],
+      "capture": ["Fallna.", "Som väntat.", "Dina stenar saknade disciplin."],
+      "captured": ["Ett rättvist hugg.", "Hm. Vassare än du ser ut.", "Smärta är en lärare."],
+      "atari": ["Atari. Välj.", "Din nacke är bar.", "Ett andetag."],
+      "winning": ["Striden är avgjord.", "Du är redan huggen.", "Dra inte ut på det."],
+      "losing": ["Intressant.", "Du har ett svärd trots allt.", "Åter vänder vinden."],
+      "pass": ["Pass.", "Inget kvar att klippa.", "Nog."],
+      "win": ["Seger. Träna hårdare.", "Du stred. Det är något.", "Stenens väg är lång."],
+      "lose": ["…Väl huggit. Jag bugar.", "Du har en krigares ande.", "Ditt namn ska jag minnas."],
+      "resign": ["Jag ger mig. Med heder.", "Även nederlaget är en klinga.", "Nog. Du vinner."]
+    }
+  },
+  "ryujin": {
+    "name": "Ryūjin",
+    "title": "Drakvismannen",
+    "bio": "Ryūjin, havets drakkung, vaktar himmelens och jordens bräde i sitt palats under vågorna. En gång på tusen år klättrar en dödlig högt nog för att utmana honom. Han läser brädet som tidvattnet – sekler i förväg.",
+    "style": "Överväldigande och omänsklig – ser hela brädet som en levande varelse.",
+    "quotes": {
+      "greet": ["Dödlige. Du har klättrat långt för att stå inför Draken.", "Himlens pärla ligger på brädet. Ta den – om du kan.", "I tusen år har jag väntat på ett värdigt parti. Börja.", "Buga, lilla vän. Visa mig sedan din eld."],
+      "move": ["Tidvattnet stiger.", "Himlen rör sig, och jorden följer.", "Jag har redan sett ditt svar.", "Som stormen vill.", "Varje sten ett fjäll på draken."],
+      "capture": ["Havet sväljer allt.", "Dina stenar återvänder till djupet.", "Som vågen bryter mot stranden."],
+      "captured": ["Hm. Ett fjäll faller. Draken gör det inte.", "Djärvt. Havet minns djärvhet.", "Du drar blod ur en drake? Imponerande."],
+      "atari": ["Din grupp drunknar, dödlige.", "Ett andetag före djupet.", "Strömmen sluter sig om dig."],
+      "winning": ["Stormen är redan över dig.", "Himmel och jord är mina.", "Till och med stjärnorna räknas till min fördel."],
+      "losing": ["…Blixten i en dödlig hand.", "Draken vaknar. Du har väckt den.", "Intressant. Tidvattnet vänder sig mot havet självt."],
+      "pass": ["Jag passar. Himlen är stilla.", "Det finns inget kvar under himlen.", "Draken vilar."],
+      "win": ["Kom tillbaka om tusen år, dödlige.", "Pärlan förblir min. Du stred väl.", "Himmelens och jordens bräde är ännu inte ditt."],
+      "lose": ["Häpnadsväckande. En dödlig har tämjt stormen.", "Ta pärlan. Nu är du stormästaren.", "Draken bugar. Låt himlen skriva det i sina böcker."],
+      "resign": ["Draken ger sig. Minns denna dag.", "Även havet vet när månen har vunnit.", "Jag ger upp. Himlen själv ser på dig."]
+    }
+  }
+}

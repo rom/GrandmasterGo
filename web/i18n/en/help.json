@@ -1,0 +1,131 @@
+{
+  "basics": [
+    { "title": "The game in one minute", "body": [
+      "Go is played by two players, Black and White, who take turns placing one stone on an empty intersection of the board. Black moves first. Stones never move; they stay where they are placed unless they are captured.",
+      "The goal is to surround more of the board than your opponent. When both players pass in a row, the game ends and the board is counted."
+    ]},
+    { "title": "Liberties and capturing", "body": [
+      "The empty points directly next to a stone (up, down, left, right) are its liberties. Stones of the same colour that touch along the lines form a group and share their liberties.",
+      { "diagram": [".....", "..a..", ".aXa.", "..a..", "....."], "caption": "A lone stone has four liberties (marked)." },
+      { "diagram": [".....", "..O..", ".OX..", "..O..", "....."], "caption": "Black has one liberty left: it is in atari." },
+      "When you take a group's last liberty, it is captured: the stones are removed and kept as prisoners.",
+      { "diagram": [".....", "..O..", ".O.O.", "..O..", "....."], "caption": "White played the last liberty and captured." }
+    ]},
+    { "title": "Suicide and ko", "body": [
+      "You may not play a stone that would have no liberties – unless the move captures something, which gives it liberties again. (Some rule sets allow suicide of several stones.)",
+      "Ko: a single stone that just captured a single stone may not be recaptured immediately, because the position would repeat forever. Play a move elsewhere (a ko threat) first; after your opponent answers you may retake.",
+      { "diagram": [".XO..", "XO.O.", ".XO..", "....."], "caption": "If Black captures at the empty point, White cannot retake at once." }
+    ]},
+    { "title": "Life and death", "body": [
+      "A group with two separate eyes (enclosed empty points) can never be captured: the opponent cannot fill both at once. Such a group is alive.",
+      { "diagram": ["......", ".XXXX.", "X.X.X.", ".XXXX.", "......"], "caption": "Two eyes: alive for ever." },
+      "Groups that cannot make two eyes are dead, even if they are still on the board at the end. At counting they are removed and added to the prisoners."
+    ]},
+    { "title": "End of the game", "body": [
+      "When neither player can gain anything, both pass. Grandmaster Go then estimates which stones are dead; check the marks, click a group to change it, and accept. If you disagree, resume play.",
+      "You can also resign at any time from the menu. The masters resign when their position is hopeless."
+    ]}
+  ],
+  "rules": [
+    { "title": "The rule sets", "body": [
+      "All rule sets share the same basic game. They differ in how the game is counted, how ko repetitions are handled, whether suicide is allowed, and the komi (points White receives for moving second).",
+      { "table": [
+        ["Rules", "Scoring", "Ko", "Suicide", "Komi"],
+        ["Japanese", "Territory", "Simple ko", "No", "6.5"],
+        ["Korean", "Territory", "Simple ko", "No", "6.5"],
+        ["Chinese", "Area", "Positional superko", "No", "7.5"],
+        ["AGA", "Area (≈ territory with pass stones)", "Situational superko", "No", "7.5"],
+        ["New Zealand", "Area", "Situational superko", "Yes (several stones)", "7"],
+        ["Ing (SST)", "Area", "Superko", "Yes (several stones)", "8"],
+        ["Tromp–Taylor", "Area", "Positional superko", "Yes (several stones)", "7.5"],
+        ["Stone scoring", "Stones only", "Positional superko", "No", "0"]
+      ]},
+      "Choose Custom in Free play to combine scoring, ko rule, suicide, handicap compensation and any komi yourself."
+    ]},
+    { "title": "Superko", "body": [
+      "Simple ko forbids only the immediate recapture. Positional superko forbids any move that recreates a whole-board position seen before. Situational superko forbids it only if the same player would be to move. With simple ko, very rare long cycles (triple ko) are possible; Grandmaster Go then simply continues."
+    ]},
+    { "title": "Board sizes and handicap", "body": [
+      "19×19 is the classic board. 13×13 and 9×9 are faster and great for learning; other sizes from 5×5 to 25×25 are available in Free play.",
+      "A handicap gives the weaker player (Black) 2–9 stones on the star points before White's first move. Komi is usually set to 0.5 in handicap games. Under Chinese and Ing rules White receives one point per handicap stone, under AGA rules one point less."
+    ]}
+  ],
+  "scoring": [
+    { "title": "Territory scoring (Japanese, Korean)", "body": [
+      "Your score is the empty points surrounded only by your stones (territory) plus the stones you captured during the game and the dead stones removed at the end (prisoners). White adds komi.",
+      "Playing inside your own territory costs nothing under area scoring but loses a point here, so the masters stop when the borders are closed."
+    ]},
+    { "title": "Area scoring (Chinese, AGA, New Zealand, Ing, Tromp–Taylor)", "body": [
+      "Your score is your living stones on the board plus the empty points they surround. Prisoners do not count. The result is almost always the same as with territory scoring."
+    ]},
+    { "title": "Stone scoring", "body": [
+      "The oldest method: only the stones on the board count. Every eye costs a point, so it rewards efficient shapes."
+    ]},
+    { "title": "Neutral points and seki", "body": [
+      "Empty points touching both colours (dame) belong to nobody. In seki two groups live together without eyes; their shared liberties are neutral."
+    ]},
+    { "title": "Top 10 points", "body": [
+      "Winning against a master earns points: a base value for the master (Haru 1 … Ryūjin 16, × 1000), plus ten times the winning margin (a win by resignation counts as 30 points), scaled by the board size. Receiving handicap stones lowers the score, giving them raises it.",
+      "The server replays every submitted game with the same Go engine as your browser before it accepts the score."
+    ]}
+  ],
+  "modes": [
+    { "title": "Path of the Masters", "body": [
+      "The campaign: six masters, from the temple novice Haru (super easy) to the Dragon Sage Ryūjin (insane). Each one lives in their own scenery with their own music. Beat a master to unlock the next; beat them all for the finale."
+    ]},
+    { "title": "Free play", "body": [
+      "Choose any master, board size, rule set, komi, handicap and scenery."
+    ]},
+    { "title": "Two players", "body": [
+      "Two people take turns on the same screen. Pass the device, or put a tablet between you."
+    ]},
+    { "title": "Demo", "body": [
+      "Two masters play each other with a slowly circling camera. The demo also starts by itself after a while on the title screen. Press any key or tap to stop it."
+    ]},
+    { "title": "Helpers", "body": [
+      { "list": [
+        "Hint: the masters suggest your three best moves.",
+        "Estimate: shows who owns which part of the board and the expected result.",
+        "Undo: takes back your last move (and the master's answer).",
+        "Save SGF: downloads the game record for any Go program.",
+        "A game in progress is saved automatically; choose Continue game on the title screen."
+      ]}
+    ]}
+  ],
+  "controls": [
+    { "title": "Mouse and touch", "body": [
+      "Click or tap an intersection to place a stone. In 3D, drag with the right mouse button (or two fingers) to orbit the camera, and use the wheel or pinch to zoom. In the settings you can require a second tap to place on touch screens."
+    ]},
+    { "title": "Keyboard and gamepad", "body": [
+      "Move the cursor with the arrow keys and place with Space or Enter. All keys can be changed under Settings → Controls. With a gamepad, the D-pad moves, A places, B passes, X asks for a hint, Y switches 2D/3D, LB/RB and the right stick turn the camera, and Start pauses.",
+      "In the arcade launcher, hold Esc to return to the arcade."
+    ]}
+  ],
+  "tips": [
+    { "title": "Tips for beginners", "body": [
+      { "list": [
+        "Start on 9×9 against Haru and Min-ji.",
+        "Corners first, then sides, then the centre: territory is cheapest in the corners.",
+        "Keep your stones connected and cut your opponent's apart.",
+        "Before you play, count the liberties of the groups in the fight.",
+        "A group needs two eyes. Make room for them early.",
+        "Don't chase every stone – sometimes giving one up gains more elsewhere."
+      ]}
+    ]},
+    { "title": "Proverbs", "body": [
+      { "proverb": "The opponent's vital point is my vital point.", "meaning": "Where your opponent wants to play is often the best point for you." },
+      { "proverb": "Don't go fishing while your house is on fire.", "meaning": "Save your weak groups before you grab profit." },
+      { "proverb": "Learn the eye-stealing tesuji.", "meaning": "Taking away the opponent's eye space kills groups." },
+      { "proverb": "Strange things happen at the 1-2 point.", "meaning": "Check the edge of the board for tricks." },
+      { "proverb": "If you have lost all four corners, you have lost.", "meaning": "Corners are worth the most." },
+      { "proverb": "Hane at the head of two stones.", "meaning": "Blocking two stones from the front is strong." }
+    ]}
+  ],
+  "about": [
+    { "title": "Grandmaster Go", "body": [
+      "A tribute to Go, Baduk and Weiqi – the game of surrounding, played in China, Korea and Japan for more than 2500 years.",
+      "The server and the game engine (rules, scoring, Monte-Carlo tree search AI) are written in Go and run in your browser through WebAssembly. Graphics, characters, scenery and music are generated in the browser: no external services, no tracking.",
+      "Free software under the GNU General Public License v3. Three.js (MIT) and fonts under the SIL Open Font License are included."
+    ]}
+  ]
+}

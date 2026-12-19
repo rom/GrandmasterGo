@@ -1,0 +1,16 @@
+## <summary>Grandmaster Go game server.</summary>
+
+########################################
+## <summary>
+##	Read the Grandmaster Go configuration.
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`grandmastergo_read_config',`
+	gen_require(`
+		type grandmastergo_etc_t;
+	')
+	read_files_pattern($1, grandmastergo_etc_t, grandmastergo_etc_t)
+')
