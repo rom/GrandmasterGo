@@ -1,0 +1,27 @@
+{
+  "title": "Scenery",
+  "garden": {
+    "name": "Cherry Blossom Garden",
+    "desc": "A Japanese garden in spring: sakura in full bloom, koi beneath a vermilion bridge, raked gravel and stone lanterns."
+  },
+  "korean": {
+    "name": "Hanok Courtyard",
+    "desc": "An autumn afternoon in a Korean hanok, with painted dancheong eaves, ripe persimmons, onggi jars and magpies over blue mountain ridges."
+  },
+  "castle": {
+    "name": "Castle at Dusk",
+    "desc": "A white Japanese castle keep crowned with golden shachihoko, mirrored in its moat as the sun sets behind ancient pines."
+  },
+  "chinese": {
+    "name": "Moon Gate Pavilion",
+    "desc": "A red-lacquered Chinese pavilion with golden eaves, swaying lanterns, bamboo and lotus, and sky lanterns drifting over the karst peaks."
+  },
+  "japanese": {
+    "name": "Shrine of a Thousand Gates",
+    "desc": "A Shinto shrine on a snowy night: vermilion torii gates, glowing paper lanterns and a full moon above the cedars."
+  },
+  "dragon": {
+    "name": "Dragon's Peak",
+    "desc": "A storm over jagged peaks and a sea of clouds, where an ancient dragon coils around its glowing pearl."
+  }
+}

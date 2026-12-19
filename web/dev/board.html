@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Board dev – Grandmaster Go</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/board.css">
+<link rel="stylesheet" href="board-dev.css">
+</head>
+<body>
+<div id="scene" class="scene"></div>
+<div id="stage" class="stage"></div>
+<div id="bar" class="bar">
+  <span class="grp">
+    <button data-act="mode" data-v="2d">2D</button><button data-act="mode" data-v="3d">3D</button>
+  </span>
+  <span class="grp">
+    <button data-act="size" data-v="9">9</button><button data-act="size" data-v="13">13</button><button data-act="size" data-v="19">19</button>
+  </span>
+  <select id="boardSel">
+    <option>kaya</option><option>shin-kaya</option><option>katsura</option><option>bamboo</option><option>ebony</option><option>jade</option><option>custom</option>
+  </select>
+  <select id="stoneSel">
+    <option>classic</option><option>yunzi</option><option>jade</option><option>glass</option><option>ink</option>
+  </select>
+  <label><input type="checkbox" id="coords" checked> coords</label>
+  <label><input type="checkbox" id="numbers"> numbers</label>
+  <label><input type="checkbox" id="heat"> heat</label>
+  <label><input type="checkbox" id="terr"> territory</label>
+  <label><input type="checkbox" id="marks"> marks</label>
+  <label><input type="checkbox" id="anim" checked> anim</label>
+  <label><input type="checkbox" id="rot"> rotate</label>
+  <button data-act="step">move</button>
+  <button data-act="auto">auto</button>
+  <button data-act="mid">mid-game</button>
+  <button data-act="clear">clear</button>
+  <button data-act="cam">reset cam</button>
+  <span id="info" class="info"></span>
+</div>
+<script type="module" src="board.js"></script>
+</body>
+</html>

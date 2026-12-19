@@ -1,0 +1,14 @@
+body { margin: 0; background: radial-gradient(circle at 30% 10%, #2a1a12, var(--c-bg)); color: var(--c-text); font-family: var(--font-body); min-height: 100vh; }
+.studio { max-width: 70rem; margin: 0 auto; padding: 1.5rem; }
+h1, h2 { font-family: var(--font-display); color: var(--c-accent-2); letter-spacing: 0.05em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.6rem; }
+button { font: inherit; color: var(--c-text); background: var(--c-panel-2); border: 1px solid var(--c-line); border-radius: var(--radius); padding: 0.6em 0.9em; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+button:hover { background: rgba(200, 55, 45, 0.35); }
+button:active { transform: scale(0.97); }
+button.on { background: var(--c-accent); border-color: var(--c-accent-2); }
+button.big { font-size: 1.3rem; font-family: var(--font-display); }
+.mixer { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; background: var(--c-panel); border: 1px solid var(--c-line); border-radius: var(--radius); padding: 1rem; }
+.mixer label { display: flex; flex-direction: column; gap: 0.3rem; min-width: 12rem; }
+.mixer label.chk { flex-direction: row; min-width: 0; align-items: center; }
+.now { color: var(--c-accent-2); }
+.stats { color: var(--c-muted); font-variant-numeric: tabular-nums; }

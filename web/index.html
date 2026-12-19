@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lacquer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Grandmaster Go: the ancient game of Go (baduk, weiqi) against six masters, with 2D and 3D boards, dragons, gardens and castles.">
+<meta name="theme-color" content="#120c09">
+<meta name="color-scheme" content="dark">
+<title>Grandmaster Go</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/scenery.css">
+<link rel="stylesheet" href="css/characters.css">
+<link rel="stylesheet" href="css/cinema.css">
+<link rel="modulepreload" href="js/engine.js">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="app" data-mode="menu" data-screen="boot">
+  <div id="scenery" aria-hidden="true"></div>
+  <main id="stage"><div id="board" aria-label="Go board" data-i18n-attr="aria-label:ui.a11y.board"></div></main>
+  <div id="hud"></div>
+  <div id="ui"></div>
+  <div id="overlays"></div>
+  <div id="cinema"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="fps" hidden></div>
+</div>
+<div id="boot" aria-hidden="true">
+  <div class="boot-seal"><span>碁</span></div>
+  <div class="boot-title">Grandmaster Go</div>
+  <div class="boot-bar"><i></i></div>
+  <div class="boot-msg"></div>
+</div>
+<noscript><p class="noscript">Grandmaster Go needs JavaScript and WebAssembly.</p></noscript>
+</body>
+</html>

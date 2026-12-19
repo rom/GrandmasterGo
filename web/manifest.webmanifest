@@ -1,0 +1,11 @@
+{
+  "name": "Grandmaster Go",
+  "short_name": "Grandmaster Go",
+  "description": "The ancient game of Go against six masters, in 2D and 3D.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#120c09",
+  "theme_color": "#120c09",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

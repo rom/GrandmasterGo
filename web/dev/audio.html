@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandmaster Go – audio</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="audio.css">
+<script type="module" src="audio.js"></script>
+</head>
+<body>
+<main class="studio">
+  <h1 data-i18n="audio.dev.title">Grandmaster Go</h1>
+  <p><button id="unlock" class="big" data-i18n="audio.dev.unlock">Start audio</button></p>
+  <section class="mixer">
+    <label><span data-i18n="audio.dev.musicVolume"></span><input id="mv" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+    <label><span data-i18n="audio.dev.sfxVolume"></span><input id="sv" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+    <label><span data-i18n="audio.dev.intensity"></span><input id="iv" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <label class="chk"><input id="mute" type="checkbox"><span data-i18n="audio.dev.mute"></span></label>
+    <label class="chk"><input id="pause" type="checkbox"><span data-i18n="audio.dev.pause"></span></label>
+    <label class="chk"><input id="duck" type="checkbox"><span data-i18n="audio.dev.duck"></span></label>
+  </section>
+  <h2 data-i18n="audio.dev.music">Music</h2>
+  <div id="tracks" class="grid"></div>
+  <p><button id="stop" data-i18n="audio.dev.stop">Stop</button> <span id="now" class="now"></span></p>
+  <h2 data-i18n="audio.dev.effects">Effects</h2>
+  <div id="sfx" class="grid"></div>
+  <p id="stats" class="stats"></p>
+</main>
+</body>
+</html>

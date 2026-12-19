@@ -1,0 +1,10 @@
+html, body { margin: 0; height: 100%; background: #0d0b0a; color: #f4ead8; font-family: var(--font-body); overflow: hidden; }
+.scene { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, #3b4a52 0%, #1d2427 45%, #0b0d0e 100%); }
+.scene.garden { background: linear-gradient(#c9d6cf, #6f8a76 60%, #2f3f33); }
+.stage { position: absolute; left: 0; right: 0; top: 0; bottom: 3.2em; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; min-height: 3.2em; display: flex; flex-wrap: wrap; gap: .4em; align-items: center; padding: .3em .5em; box-sizing: border-box; background: rgba(0,0,0,.6); font-size: 12px; }
+.bar button, .bar select { font: inherit; background: #2a1f17; color: #f4ead8; border: 1px solid #6b5536; border-radius: 4px; padding: .2em .5em; }
+.grp { display: inline-flex; gap: 2px; }
+.info { margin-left: auto; font-family: monospace; }
+body.shot .bar { display: none; }
+body.shot .stage { bottom: 0; }

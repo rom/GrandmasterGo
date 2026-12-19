@@ -1,0 +1,27 @@
+{
+  "title": "Miljö",
+  "garden": {
+    "name": "Körsbärsträdgården",
+    "desc": "En japansk trädgård om våren: sakura i full blom, koikarpar under en cinnoberröd bro, krattat grus och stenlyktor."
+  },
+  "korean": {
+    "name": "Hanokgården",
+    "desc": "En hösteftermiddag på en koreansk hanokgård, med målade dancheong-takfoter, mogna kakifrukter, onggi-krukor och skator över blå bergskammar."
+  },
+  "castle": {
+    "name": "Slottet i skymningen",
+    "desc": "Ett vitt japanskt slottstorn krönt med gyllene shachihoko, speglat i vallgraven när solen går ner bakom uråldriga tallar."
+  },
+  "chinese": {
+    "name": "Månportens paviljong",
+    "desc": "En rödlackerad kinesisk paviljong med gyllene takfot, gungande lyktor, bambu och lotus, och himmelslyktor som svävar över karstbergen."
+  },
+  "japanese": {
+    "name": "De tusen portarnas helgedom",
+    "desc": "En shintohelgedom en snöig natt: cinnoberröda toriiportar, glödande papperslyktor och fullmåne ovanför cedrarna."
+  },
+  "dragon": {
+    "name": "Draktoppen",
+    "desc": "Ett oväder över taggiga toppar och ett hav av moln, där en uråldrig drake slingrar sig kring sin glödande pärla."
+  }
+}

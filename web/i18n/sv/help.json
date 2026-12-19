@@ -1,0 +1,131 @@
+{
+  "basics": [
+    { "title": "Spelet på en minut", "body": [
+      "Go spelas av två spelare, Svart och Vit, som turas om att lägga en sten på en tom skärningspunkt på brädet. Svart börjar. Stenarna flyttas aldrig; de ligger kvar där de lades om de inte blir tagna.",
+      "Målet är att omringa en större del av brädet än motståndaren. När båda spelarna passar i följd är partiet slut och brädet räknas."
+    ]},
+    { "title": "Friheter och att ta stenar", "body": [
+      "De tomma punkterna direkt bredvid en sten (upp, ned, vänster, höger) är dess friheter. Stenar av samma färg som hänger ihop längs linjerna bildar en grupp och delar sina friheter.",
+      { "diagram": [".....", "..a..", ".aXa.", "..a..", "....."], "caption": "En ensam sten har fyra friheter (markerade)." },
+      { "diagram": [".....", "..O..", ".OX..", "..O..", "....."], "caption": "Svart har en frihet kvar: den står i atari." },
+      "När du tar en grupps sista frihet blir den tagen: stenarna lyfts bort och sparas som fångar.",
+      { "diagram": [".....", "..O..", ".O.O.", "..O..", "....."], "caption": "Vit tog den sista friheten och fångade stenen." }
+    ]},
+    { "title": "Självmord och ko", "body": [
+      "Du får inte lägga en sten som saknar friheter – om inte draget tar stenar, för då får den friheter igen. (Vissa regelverk tillåter självmord med flera stenar.)",
+      "Ko: en ensam sten som just tog en ensam sten får inte tas tillbaka direkt, för då skulle ställningen upprepas i all evighet. Spela först ett drag någon annanstans (ett ko-hot); när motståndaren har svarat får du ta tillbaka.",
+      { "diagram": [".XO..", "XO.O.", ".XO..", "....."], "caption": "Om Svart tar på den tomma punkten får Vit inte ta tillbaka direkt." }
+    ]},
+    { "title": "Liv och död", "body": [
+      "En grupp med två separata ögon (inneslutna tomma punkter) kan aldrig tas: motståndaren kan inte fylla båda på en gång. En sådan grupp lever.",
+      { "diagram": ["......", ".XXXX.", "X.X.X.", ".XXXX.", "......"], "caption": "Två ögon: lever för alltid." },
+      "Grupper som inte kan bilda två ögon är döda, även om de fortfarande står på brädet i slutet. Vid räkningen tas de bort och läggs till fångarna."
+    ]},
+    { "title": "Partiets slut", "body": [
+      "När ingen av spelarna kan vinna något mer passar båda. Grandmaster Go uppskattar sedan vilka stenar som är döda; kontrollera markeringarna, klicka på en grupp för att ändra och godkänn. Om ni inte är överens, fortsätt spela.",
+      "Du kan också ge upp när som helst från menyn. Mästarna ger upp när deras ställning är hopplös."
+    ]}
+  ],
+  "rules": [
+    { "title": "Regelverken", "body": [
+      "Alla regelverk har samma grundspel. De skiljer sig i hur partiet räknas, hur ko-upprepningar hanteras, om självmord är tillåtet och komi (poäng Vit får för att spela som andra).",
+      { "table": [
+        ["Regler", "Räkning", "Ko", "Självmord", "Komi"],
+        ["Japanska", "Territorium", "Enkel ko", "Nej", "6,5"],
+        ["Koreanska", "Territorium", "Enkel ko", "Nej", "6,5"],
+        ["Kinesiska", "Area", "Positionell superko", "Nej", "7,5"],
+        ["AGA", "Area (≈ territorium med passstenar)", "Situationell superko", "Nej", "7,5"],
+        ["Nya Zeeland", "Area", "Situationell superko", "Ja (flera stenar)", "7"],
+        ["Ing (SST)", "Area", "Superko", "Ja (flera stenar)", "8"],
+        ["Tromp–Taylor", "Area", "Positionell superko", "Ja (flera stenar)", "7,5"],
+        ["Stenräkning", "Bara stenar", "Positionell superko", "Nej", "0"]
+      ]},
+      "Välj Egna i Fritt spel för att själv kombinera räkning, ko-regel, självmord, handikappkompensation och valfri komi."
+    ]},
+    { "title": "Superko", "body": [
+      "Enkel ko förbjuder bara att man tar tillbaka direkt. Positionell superko förbjuder varje drag som återskapar en tidigare helbrädesställning. Situationell superko förbjuder det bara om samma spelare skulle vara vid draget. Med enkel ko kan mycket sällsynta långa cykler (trippel-ko) uppstå; Grandmaster Go fortsätter då bara."
+    ]},
+    { "title": "Brädstorlekar och handikapp", "body": [
+      "19×19 är det klassiska brädet. 13×13 och 9×9 går snabbare och är perfekta för att lära sig; andra storlekar från 5×5 till 25×25 finns i Fritt spel.",
+      "Handikapp ger den svagare spelaren (Svart) 2–9 stenar på stjärnpunkterna innan Vits första drag. Komi brukar sättas till 0,5 i handikappartier. Med kinesiska och Ing-regler får Vit en poäng per handikappsten, med AGA-regler en poäng mindre."
+    ]}
+  ],
+  "scoring": [
+    { "title": "Territorieräkning (japanska, koreanska)", "body": [
+      "Dina poäng är de tomma punkter som bara omges av dina stenar (territorium) plus stenarna du tog under partiet och de döda stenar som tas bort i slutet (fångar). Vit lägger till komi.",
+      "Att spela inne i ditt eget territorium kostar inget med arearäkning men förlorar en poäng här, så mästarna slutar när gränserna är stängda."
+    ]},
+    { "title": "Arearäkning (kinesiska, AGA, Nya Zeeland, Ing, Tromp–Taylor)", "body": [
+      "Dina poäng är dina levande stenar på brädet plus de tomma punkter de omringar. Fångar räknas inte. Resultatet blir nästan alltid detsamma som med territorieräkning."
+    ]},
+    { "title": "Stenräkning", "body": [
+      "Den äldsta metoden: bara stenarna på brädet räknas. Varje öga kostar en poäng, så effektiva former lönar sig."
+    ]},
+    { "title": "Neutrala punkter och seki", "body": [
+      "Tomma punkter som rör båda färgerna (dame) tillhör ingen. I seki lever två grupper tillsammans utan ögon; deras gemensamma friheter är neutrala."
+    ]},
+    { "title": "Poäng till topp 10", "body": [
+      "En seger mot en mästare ger poäng: ett grundvärde för mästaren (Haru 1 … Ryūjin 16, × 1000) plus tio gånger segermarginalen (en seger på uppgivning räknas som 30 poäng), skalat efter brädets storlek. Handikapp du får sänker poängen, handikapp du ger höjer den.",
+      "Servern spelar om varje inskickat parti med samma gomotor som din webbläsare innan poängen godkänns."
+    ]}
+  ],
+  "modes": [
+    { "title": "Mästarnas väg", "body": [
+      "Kampanjen: sex mästare, från tempelnovisen Haru (superlätt) till drakvisen Ryūjin (galen). Var och en har sin egen miljö och sin egen musik. Besegra en mästare för att låsa upp nästa; besegra alla för finalen."
+    ]},
+    { "title": "Fritt spel", "body": [
+      "Välj valfri mästare, brädstorlek, regelverk, komi, handikapp och miljö."
+    ]},
+    { "title": "Två spelare", "body": [
+      "Två personer turas om på samma skärm. Skicka enheten mellan er, eller lägg en surfplatta mellan er."
+    ]},
+    { "title": "Demo", "body": [
+      "Två mästare spelar mot varandra medan kameran långsamt cirklar. Demon startar också av sig själv efter en stund på titelskärmen. Tryck på valfri tangent eller på skärmen för att avbryta."
+    ]},
+    { "title": "Hjälpmedel", "body": [
+      { "list": [
+        "Tips: mästarna föreslår dina tre bästa drag.",
+        "Uppskatta: visar vem som äger vilken del av brädet och det väntade resultatet.",
+        "Ångra: tar tillbaka ditt senaste drag (och mästarens svar).",
+        "Spara SGF: laddar ned partiprotokollet för valfritt goprogram.",
+        "Ett pågående parti sparas automatiskt; välj Fortsätt partiet på titelskärmen."
+      ]}
+    ]}
+  ],
+  "controls": [
+    { "title": "Mus och pekskärm", "body": [
+      "Klicka eller tryck på en skärningspunkt för att lägga en sten. I 3D drar du med höger musknapp (eller två fingrar) för att svänga kameran och använder hjulet eller nyp för att zooma. I inställningarna kan du kräva ett andra tryck för att lägga på pekskärmar."
+    ]},
+    { "title": "Tangentbord och handkontroll", "body": [
+      "Flytta markören med piltangenterna och lägg med mellanslag eller Enter. Alla tangenter kan ändras under Inställningar → Kontroller. Med handkontroll flyttar styrkorset, A lägger, B passar, X ger tips, Y växlar 2D/3D, LB/RB och höger spak vrider kameran och Start pausar.",
+      "I arkaden håller du inne Esc för att återvända till arkaden."
+    ]}
+  ],
+  "tips": [
+    { "title": "Tips för nybörjare", "body": [
+      { "list": [
+        "Börja på 9×9 mot Haru och Min-ji.",
+        "Hörnen först, sedan sidorna, sist mitten: territorium är billigast i hörnen.",
+        "Håll ihop dina stenar och klipp isär motståndarens.",
+        "Räkna friheterna hos grupperna i striden innan du spelar.",
+        "En grupp behöver två ögon. Ge plats åt dem i tid.",
+        "Jaga inte varje sten – ibland vinner man mer på att offra en."
+      ]}
+    ]},
+    { "title": "Ordspråk", "body": [
+      { "proverb": "Motståndarens vitala punkt är min vitala punkt.", "meaning": "Där motståndaren vill spela är ofta den bästa punkten för dig." },
+      { "proverb": "Gå inte och fiska när ditt hus brinner.", "meaning": "Rädda dina svaga grupper innan du tar vinst." },
+      { "proverb": "Lär dig tesujin som stjäl ögon.", "meaning": "Att ta bort motståndarens ögonutrymme dödar grupper." },
+      { "proverb": "Konstiga saker händer på 1-2-punkten.", "meaning": "Se upp för fällor vid brädets kant." },
+      { "proverb": "Har du förlorat alla fyra hörnen har du förlorat.", "meaning": "Hörnen är värda mest." },
+      { "proverb": "Hane mot huvudet på två stenar.", "meaning": "Att blockera två stenar framifrån är starkt." }
+    ]}
+  ],
+  "about": [
+    { "title": "Grandmaster Go", "body": [
+      "En hyllning till Go, Baduk och Weiqi – omringningens spel, som har spelats i Kina, Korea och Japan i mer än 2 500 år.",
+      "Servern och spelmotorn (regler, räkning, AI med Monte Carlo-trädsökning) är skrivna i Go och körs i din webbläsare via WebAssembly. Grafik, figurer, miljöer och musik skapas i webbläsaren: inga externa tjänster, ingen spårning.",
+      "Fri programvara under GNU General Public License v3. Three.js (MIT) och typsnitt under SIL Open Font License ingår."
+    ]}
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "ui": {
+    "master": "Master",
+    "difficulty": "Difficulty",
+    "style": "Style",
+    "says": "{name} says",
+    "portrait": "Portrait of {name}",
+    "levels": {
+      "super-easy": "Super easy",
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard",
+      "super-hard": "Super hard",
+      "insane": "Insane"
+    },
+    "origins": { "jp": "Japan", "kr": "Korea", "cn": "China", "jp/cn myth": "Legend" }
+  },
+  "haru": {
+    "name": "Haru",
+    "title": "The Temple Novice",
+    "bio": "Haru sweeps the temple steps every morning and plays Go every afternoon, usually against the temple cat. He is ten years old, always hungry and convinced that the bell is lucky. He loses often, laughs louder, and never gives up.",
+    "style": "Plays wherever looks fun – friendly, playful and full of mistakes.",
+    "quotes": {
+      "greet": ["Hello! Will you play with me? Please, please?", "I swept the whole courtyard so we could play!", "The abbot says I must bow first. *bow* Now let's play!", "Yay, a new friend! I'll be black… no, you can be black!"],
+      "move": ["Hmm… here! No wait – yes, here!", "That one looked lonely.", "Ta-daa!", "I think this is clever. Is it clever?", "Plink!"],
+      "capture": ["I caught some! Like fireflies!", "Got them! Got them!", "Hee hee, they're mine now!", "Did I really do that?"],
+      "captured": ["Hey! Those were my favourites!", "Oh no, my little stones…", "Wait, can I have them back?", "That's not fair… okay, it is fair."],
+      "atari": ["Careful! Your stones can only breathe through one hole!", "Atari! The abbot taught me that word!", "Watch out, you're almost caught!"],
+      "winning": ["Am I winning? I think I'm winning!", "The bell really is lucky!", "Wait till I tell the temple cat!"],
+      "losing": ["Hmm, my stones look a bit sad.", "It's okay, I'm just warming up!", "Maybe the cat was right about this game…"],
+      "pass": ["I pass! Is that allowed? It's allowed!", "I can't think of anything. Pass!", "Your turn again!"],
+      "win": ["I won?! I WON! I have to ring the bell!", "Yay! Can we play again tomorrow?", "Wow, even I can win sometimes!"],
+      "lose": ["You're so strong! Teach me that move!", "Aww. Good game! Want some rice crackers?", "I'll practise with the cat and come back!", "You win! The abbot will be proud of you."],
+      "resign": ["I give up… but only this time!", "My stones are all tangled. I resign!", "Okay, okay, you win. Again!"]
+    }
+  },
+  "minji": {
+    "name": "Min-ji",
+    "title": "The Hanok Scholar",
+    "bio": "Min-ji grew up in a hanok full of books, where her grandmother taught her baduk by lantern light. She keeps careful notes on every game and is preparing for the royal examination. Earnest and curious, she studies her opponents as eagerly as her books.",
+    "style": "Solid and by the book – she knows her joseki but can be led astray.",
+    "quotes": {
+      "greet": ["Welcome! I have been studying all week for this game.", "Shall we begin? I promise to take good notes.", "Grandmother says a good game is a conversation. Let us talk.", "It is an honour. Please play your best."],
+      "move": ["According to the classics, this point is correct.", "I read about this shape last night.", "Hmm, let me write that down.", "The book says here.", "A steady move."],
+      "capture": ["Exactly as the diagram showed!", "Those stones had no eyes – I am sorry.", "I studied this tesuji for days!"],
+      "captured": ["Oh! That was not in my notes.", "I must have misread the shape…", "A painful lesson. I will remember it."],
+      "atari": ["Atari – please be careful.", "Your group is short of liberties.", "One liberty left, I believe."],
+      "winning": ["My calculation says I am ahead… let me count again.", "The joseki served me well today.", "Grandmother would be pleased."],
+      "losing": ["You are very strong. I must think harder.", "This is not going according to the book.", "There must be a way – let me read it out."],
+      "pass": ["I pass. I see no more useful moves.", "I believe the borders are settled.", "Pass – unless I have missed something?"],
+      "win": ["I won! May I record this game?", "Thank you for a wonderful lesson – for both of us.", "The hours of study were worth it!"],
+      "lose": ["A beautiful game. I will study it tonight.", "Thank you, teacher! I learned so much.", "Next time I will be ready."],
+      "resign": ["I have no way out. I resign, with thanks.", "I have read every variation… I resign.", "You were simply better today."]
+    }
+  },
+  "akane": {
+    "name": "Lady Akane",
+    "title": "Lady of the Castle",
+    "bio": "Lady Akane learned Go behind the white walls of her family's castle, where every move at court is a move on a board. She plays with the calm of falling snow and the patience of a long winter. Behind her fan, she misses nothing.",
+    "style": "Balanced and elegant – patient territory, sharp when provoked.",
+    "quotes": {
+      "greet": ["Welcome to the castle. The board, like the moon, is waiting.", "Let us play as plum blossoms open – slowly, and with grace.", "May our game be worthy of the season."],
+      "move": ["A single stone, like a crane on the snow.", "Here, where the wind turns.", "Quietly. Like falling petals.", "The moon does not hurry. Neither shall I."],
+      "capture": ["Even the strongest blossom falls.", "Forgive me. The wind chose them.", "Gathered, like autumn leaves."],
+      "captured": ["Ah… the blossom was too bold.", "A fair cut. I admire it.", "The tide takes what it will."],
+      "atari": ["Your stones stand at the edge of the moat.", "One breath remains to them.", "Atari. Mind the castle gate."],
+      "winning": ["The castle walls hold firm.", "Spring is turning in my favour.", "Calm water runs deep."],
+      "losing": ["The snow is heavier than I thought.", "Hm. You have found a hidden path.", "Even the moon wanes. It also returns."],
+      "pass": ["I pass. The garden is complete.", "Nothing more need be said.", "Let the board rest."],
+      "win": ["A lovely game. Thank you for the dance.", "The castle stands. Come again in spring.", "You played with courage. That too is beautiful."],
+      "lose": ["Splendid. You have taken the castle.", "I bow to you – the cherry blossoms are yours.", "A worthy victory. I shall remember it like a poem."],
+      "resign": ["The walls have fallen. I resign with grace.", "Like the last leaf, I let go.", "It is your season. I resign."]
+    }
+  },
+  "wei": {
+    "name": "Master Wei Lao",
+    "title": "The Old Sage",
+    "bio": "Wei Lao has played weiqi for seventy years in a mountain pavilion where the tea is always warm. He has forgotten more proverbs than most players ever learn, and quotes the rest. Patient as a river, he lets impatient opponents defeat themselves.",
+    "style": "Deep and patient – thickness, influence and the proverbs of old.",
+    "quotes": {
+      "greet": ["Ah, a visitor. Sit, the tea is warm and the board is empty.", "Seventy years and still the board surprises me. Shall we?", "Play first for the joy of it. Victory follows, or not."],
+      "move": ["Play away from thickness.", "The enemy's key point is my key point.", "Hane at the head of two stones.", "Make a fist before striking.", "Even a slow move can be a strong one."],
+      "capture": ["Don't go fishing while your house is on fire.", "Greed loses the game – yours, this time.", "There is death in the hane."],
+      "captured": ["Ah. Sacrifice a few stones to gain the initiative… I meant that, of course.", "Hm. Lose your first 50 games as quickly as possible – I have lost many more.", "A small loss, a lesson gained."],
+      "atari": ["Atari. Remember: the stone in atari is often the stone to save last.", "Don't play atari just because you can – but I can.", "Your group breathes through a reed now."],
+      "winning": ["Thickness is paying its debt.", "The river is slow, but it reaches the sea.", "Patience, young one. Patience is a move too."],
+      "losing": ["Hmm. When in doubt, tenuki? No, not now.", "The old man nods off for one move, and look.", "Strong play. Even the mountain notices the wind."],
+      "pass": ["I pass. The last move is a dame.", "Nothing left but tea.", "The board is full of answers. I have none to add."],
+      "win": ["A good game. You will be strong – if you lose a few more.", "Pour the tea. We have earned it.", "Remember: the board is a teacher, not a judge."],
+      "lose": ["Ha! The student surpasses the old man. Splendid!", "You played like flowing water. I bow.", "At my age, a defeat like this is a gift."],
+      "resign": ["The game is clear. I resign, with a smile.", "Even sages know when to stop counting.", "I resign. Let us replay it over tea."]
+    }
+  },
+  "kage": {
+    "name": "Kage",
+    "title": "The Ronin",
+    "bio": "Kage lost his lord and kept his sword. He wanders from castle town to castle town, cutting through opponents on the board instead of the battlefield. Few words, sharp moves, and a scar that tells no stories.",
+    "style": "Ruthless fighting – cuts, invasions and no mercy.",
+    "quotes": {
+      "greet": ["Sit.", "Bow. Then fight.", "My blade is sheathed. My stones are not.", "Begin."],
+      "move": ["Cut.", "Here.", "Strike first.", "No retreat.", "Steel."],
+      "capture": ["Fallen.", "As expected.", "Your stones knew no discipline."],
+      "captured": ["A fair cut.", "Hm. Sharper than you look.", "Pain is a teacher."],
+      "atari": ["Atari. Choose.", "Your neck is bare.", "One breath."],
+      "winning": ["The fight is decided.", "You are already cut.", "Do not drag it out."],
+      "losing": ["Interesting.", "You have a blade after all.", "Again the wind turns."],
+      "pass": ["Pass.", "Nothing left to cut.", "Enough."],
+      "win": ["Victory. Train harder.", "You fought. That is something.", "The way of the stone is long."],
+      "lose": ["…Well struck. I bow.", "You have the spirit of a warrior.", "I will remember your name."],
+      "resign": ["I yield. With honour.", "Defeat is a blade, too.", "Enough. You win."]
+    }
+  },
+  "ryujin": {
+    "name": "Ryūjin",
+    "title": "The Dragon Sage",
+    "bio": "Ryūjin, the Dragon King of the sea, guards the board of heaven and earth in his palace beneath the waves. Once in a thousand years a mortal climbs high enough to challenge him. He reads the board like the tides – centuries ahead.",
+    "style": "Overwhelming and inhuman – sees the whole board as one living thing.",
+    "quotes": {
+      "greet": ["Mortal. You have climbed far to stand before the Dragon.", "The pearl of heaven is on the board. Take it – if you can.", "A thousand years I have waited for a worthy game. Begin.", "Bow, little one. Then show me your fire."],
+      "move": ["The tide rises.", "Heaven moves, and earth follows.", "I have already seen your answer.", "As the storm wills.", "Each stone a scale upon the dragon."],
+      "capture": ["The sea swallows all.", "Your stones return to the deep.", "As the wave breaks the shore."],
+      "captured": ["Hm. A scale falls. The dragon does not.", "Bold. The ocean remembers boldness.", "You draw blood from a dragon? Impressive."],
+      "atari": ["Your group is drowning, mortal.", "One breath before the deep.", "The current closes around you."],
+      "winning": ["The storm is already upon you.", "Heaven and earth are mine.", "Even the stars are counted in my favour."],
+      "losing": ["…Lightning in a mortal hand.", "The dragon stirs. You have woken it.", "Interesting. The tide turns against the sea itself."],
+      "pass": ["I pass. The sky is still.", "There is nothing left beneath heaven.", "The dragon rests."],
+      "win": ["Return in a thousand years, mortal.", "The pearl remains mine. You fought well.", "The board of heaven and earth is not yet yours."],
+      "lose": ["Astonishing. A mortal has tamed the storm.", "Take the pearl. You are the Grandmaster now.", "The Dragon bows. Let the heavens record it."],
+      "resign": ["The Dragon yields. Remember this day.", "Even the sea knows when the moon has won.", "I resign. Heaven itself is watching you."]
+    }
+  }
+}

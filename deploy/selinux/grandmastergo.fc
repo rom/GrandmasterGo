@@ -1,0 +1,7 @@
+/usr/local/bin/grandmastergo                    --  gen_context(system_u:object_r:grandmastergo_exec_t,s0)
+/etc/grandmastergo(/.*)?                            gen_context(system_u:object_r:grandmastergo_etc_t,s0)
+/etc/grandmastergo/tls(/.*)?                        gen_context(system_u:object_r:grandmastergo_cert_t,s0)
+/var/lib/grandmastergo(/.*)?                        gen_context(system_u:object_r:grandmastergo_var_lib_t,s0)
+/var/lib/private/grandmastergo(/.*)?                gen_context(system_u:object_r:grandmastergo_var_lib_t,s0)
+/usr/lib/systemd/system/grandmastergo.*         --  gen_context(system_u:object_r:grandmastergo_unit_file_t,s0)
+/etc/systemd/system/grandmastergo.*             --  gen_context(system_u:object_r:grandmastergo_unit_file_t,s0)

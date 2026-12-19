@@ -1,0 +1,109 @@
+{
+  "a11y": { "board": "Gobräde" },
+  "common": { "close": "Stäng", "back": "Tillbaka", "cancel": "Avbryt", "ok": "OK", "loading": "Laddar…", "you": "Du" },
+  "menu": {
+    "label": "Huvudmeny", "continue": "Fortsätt partiet", "campaign": "Mästarnas väg", "free": "Fritt spel",
+    "local": "Två spelare", "demo": "Demo", "top10": "Topp 10", "settings": "Inställningar", "help": "Hjälp",
+    "exitArcade": "Tillbaka till arkaden", "exit": "Avsluta"
+  },
+  "title": {
+    "tagline": "Sex mästare. Ett bräde. Världens äldsta spel.",
+    "holdEsc": "Håll inne Esc för att lämna arkaden",
+    "keys": "{help}: hjälp · F: helskärm"
+  },
+  "difficulty": { "super-easy": "Superlätt", "easy": "Lätt", "normal": "Normal", "hard": "Svår", "super-hard": "Supersvår", "insane": "Galen" },
+  "color": { "black": "Svart", "white": "Vit", "random": "Nigiri (lotta)" },
+  "campaign": {
+    "title": "Mästarnas väg",
+    "intro": "Besegra varje mästare för att låsa upp nästa. Besegrade mästare: {n} av 6.",
+    "locked": "Besegra föregående mästare", "beaten": "Besegrad", "challenge": "Utmaning", "begin": "Buga och börja"
+  },
+  "setup": {
+    "titleFree": "Fritt spel", "titleLocal": "Två spelare på samma enhet", "opponent": "Motståndare", "size": "Brädstorlek",
+    "mastersChoice": "Mästarens val ({n}×{n})", "color": "Dina stenar", "rules": "Regler", "komi": "Komi", "handicap": "Handikappstenar",
+    "none": "Inga", "scoring": "Poängräkning", "ko": "Ko-regel", "suicide": "Självmord tillåtet", "hcomp": "Handikappkompensation",
+    "blackName": "Svart spelare", "whiteName": "Vit spelare", "scenario": "Miljö", "auto": "Mästarens egen", "start": "Starta"
+  },
+  "rules": {
+    "japanese": { "name": "Japanska", "short": "JP", "desc": "Territorieräkning: tomma punkter du omringar plus fångar. Komi 6,5. Enkel ko, inget självmord." },
+    "chinese": { "name": "Kinesiska", "short": "CN", "desc": "Arearäkning: dina stenar plus omringade punkter. Komi 7,5. Positionell superko, inget självmord; Vit får en poäng per handikappsten." },
+    "korean": { "name": "Koreanska", "short": "KR", "desc": "Territorieräkning som de japanska reglerna, komi 6,5." },
+    "aga": { "name": "AGA", "short": "AGA", "desc": "Amerikanska goförbundet: arearäkning (samma som territorium med passstenar), komi 7,5, situationell superko, kompensation N−1." },
+    "new-zealand": { "name": "Nya Zeeland", "short": "NZ", "desc": "Arearäkning, komi 7, situationell superko, självmord med flera stenar tillåtet." },
+    "ing": { "name": "Ing (SST)", "short": "Ing", "desc": "Arearäkning (fyllnadsräkning), komi 8, superko, självmord med flera stenar tillåtet, kompensation N." },
+    "tromp-taylor": { "name": "Tromp–Taylor", "short": "TT", "desc": "De logiska reglerna: arearäkning, positionell superko, självmord tillåtet, komi 7,5." },
+    "stones": { "name": "Stenräkning", "short": "Stenar", "desc": "Det gamla sättet: bara stenarna på brädet räknas. Ingen komi som standard." },
+    "custom": { "name": "Egna", "short": "Egna", "desc": "Din egen kombination av poängräkning, ko- och självmordsregler." }
+  },
+  "scoring": { "territory": "Territorium", "area": "Area", "stones": "Stenar" },
+  "ko": { "simple": "Enkel ko", "positional": "Positionell superko", "situational": "Situationell superko" },
+  "hcomp": { "none": "Ingen", "n": "N poäng", "n-1": "N−1 poäng" },
+  "hud": {
+    "captures": "Fångar", "actions": "Spelåtgärder", "pass": "Passa", "undo": "Ångra", "hint": "Tips", "estimate": "Uppskatta",
+    "view": "2D / 3D", "menu": "Meny", "thinking": "Tänker…", "toPlay": "Vid draget", "move": "Drag {n}", "komi": "komi {k}", "handicap": "{n} i handikapp"
+  },
+  "illegal": {
+    "occupied": "Där ligger redan en sten.", "suicide": "Självmord: stenen skulle sakna friheter.",
+    "ko": "Ko! Du får inte ta tillbaka direkt – spela någon annanstans först.", "superko": "Superko: det skulle upprepa en tidigare ställning.",
+    "outside": "Det är utanför brädet.", "over": "Partiet är slut."
+  },
+  "toast": {
+    "atari": "Atari! {n} stenar har bara en frihet kvar.", "pass": "{who} passar.", "hintThinking": "Rådfrågar mästarna…",
+    "hintPass": "Mästarna föreslår att du passar.", "hint": "Förslag: {move} ({p} % vinstchans)", "estimate": "{who} leder med ungefär {margin}.",
+    "estimateEven": "Partiet ser jämnt ut.", "sgfSaved": "Partiprotokollet sparat (SGF).", "musicOn": "Musik på", "musicOff": "Musik av"
+  },
+  "confirm": {
+    "title": "Är du säker?", "pass": "Passa? Om motståndaren också passar är partiet slut och räknas.",
+    "resign": "Ge upp partiet?", "quit": "Lämna partiet? Det sparas och du kan fortsätta senare."
+  },
+  "demo": { "banner": "DEMO", "press": "Tryck på valfri tangent för att spela", "result": "Demopartiet slut: {result}" },
+  "top10": {
+    "title": "Topp 10", "all": "Alla", "name": "Namn", "score": "Poäng", "level": "Nivå", "board": "Bräde", "result": "Resultat", "date": "Datum",
+    "disabled": "Topplistorna är avstängda på den här servern.", "empty": "Inga partier än. Besegra en mästare och bli först!",
+    "offline": "Topplistan kunde inte hämtas.", "how": "Vinn mot en mästare för att få poäng. Svårare mästare, större bräden och större segrar ger mer; handikapp du får sänker poängen."
+  },
+  "settings": {
+    "title": "Inställningar", "tabGame": "Spel", "tabDisplay": "Utseende", "tabAudio": "Ljud", "tabControls": "Kontroller", "tabLanguage": "Språk",
+    "reset": "Återställ", "difficulty": "Standardnivå", "boardSize": "Standardstorlek", "rules": "Standardregler", "color": "Standardfärg",
+    "aiSpeed": "AI:ns betänketid", "aiSpeedHint": "Längre betänketid gör mästarna starkare.", "quotes": "Mästarna pratar",
+    "confirmTouch": "Tryck två gånger för att lägga (pekskärm)", "confirmTouchHint": "Undviker felplacerade stenar på små skärmar.",
+    "profile": "Spelarnamn", "progress": "Kampanj", "resetProgress": "Nollställ framsteg", "resetProgressConfirm": "Glömma vilka mästare du har besegrat?",
+    "progressReset": "Kampanjen nollställd.", "view": "Vy", "theme": "Färgtema", "accent": "Accentfärg", "wood": "Bräde",
+    "boardColor": "Brädets ton", "boardColorHint": "Ersätter träets färg.", "lineColor": "Linjefärg", "stones": "Stenar",
+    "scenario": "Bakgrund", "coords": "Koordinater", "moveNumbers": "Dragnummer", "hover": "Förhandsvisa sten under pekaren",
+    "animations": "Animationer och filmer", "intro": "Inledningsfilm", "intro_always": "Alltid", "intro_once": "Första gången", "intro_never": "Aldrig",
+    "fps": "Visa bildfrekvens", "music": "Musik", "musicVolume": "Musikvolym", "sfxVolume": "Effektvolym", "mute": "Stäng av allt ljud",
+    "jukebox": "Lyssna", "jukeboxHint": "Varje mästare har ett eget tema.", "pressKey": "Tryck en tangent…",
+    "keysHint": "Klicka på en plats och tryck sedan den nya tangenten (Esc tömmer). Varje åtgärd har två platser.", "resetKeys": "Standardtangenter",
+    "gamepad": "Handkontroll", "gamepadHint": "Styrkorset flyttar, A lägger, B passar, X tips, Y 2D/3D, LB/RB roterar, Start pausar.",
+    "language": "Språk", "resetAll": "Återställ alla inställningar", "resetAllConfirm": "Återställa alla inställningar till standard?"
+  },
+  "theme": { "lacquer": "Lack", "ink": "Tusch & papper", "jade": "Jade", "sakura": "Sakura", "night": "Natt", "contrast": "Hög kontrast" },
+  "wood": { "kaya": "Kaya", "shin-kaya": "Shin-kaya (gran)", "katsura": "Katsura", "bamboo": "Bambu", "ebony": "Ebenholts", "jade": "Jadesten" },
+  "stones": { "classic": "Skiffer & snäcka", "yunzi": "Yunzi", "jade": "Jade", "glass": "Glas", "ink": "Tusch" },
+  "action": {
+    "up": "Markör upp", "down": "Markör ned", "left": "Markör vänster", "right": "Markör höger", "place": "Lägg sten / välj",
+    "pass": "Passa", "undo": "Ångra", "hint": "Tips", "estimate": "Poänguppskattning", "view": "Växla 2D / 3D",
+    "rotateLeft": "Rotera kameran åt vänster", "rotateRight": "Rotera kameran åt höger", "tiltUp": "Luta kameran uppåt", "tiltDown": "Luta kameran nedåt",
+    "zoomIn": "Zooma in", "zoomOut": "Zooma ut", "resetCamera": "Återställ kameran", "coords": "Koordinater på/av",
+    "numbers": "Dragnummer på/av", "pause": "Paus / tillbaka", "help": "Hjälp", "fullscreen": "Helskärm", "music": "Musik på/av"
+  },
+  "help": {
+    "title": "Hjälp", "tab_basics": "Så spelar du", "tab_rules": "Regelverk", "tab_scoring": "Poängräkning", "tab_modes": "Spellägen",
+    "tab_controls": "Kontroller", "tab_tips": "Tips & ordspråk", "tab_about": "Om spelet", "currentKeys": "Dina nuvarande tangenter"
+  },
+  "pause": { "title": "Paus", "resume": "Fortsätt", "save": "Spara protokoll (SGF)", "resign": "Ge upp", "quit": "Huvudmeny" },
+  "count": {
+    "title": "Räkning", "instructions": "Klicka eller tryck på en grupp för att markera den som död eller levande och godkänn sedan. Fortsätt spela om ni inte är överens.",
+    "resume": "Fortsätt spela", "accept": "Godkänn", "territory": "Territorium", "prisoners": "Fångar", "stones": "Stenar",
+    "komi": "Komi", "hcomp": "Handikappkompensation", "total": "Summa"
+  },
+  "result": {
+    "title": "Partiet är slut", "draw": "Jigo – oavgjort", "youWin": "Seger!", "youLose": "Förlust", "wins": "{who} vinner",
+    "byResign": "{who} vinner på uppgivning", "byPoints": "{who} vinner med {margin} poäng", "jigo": "Båda har lika många poäng",
+    "points": "Poäng", "name": "Ditt namn", "submit": "Gå in på topp 10", "enterName": "Skriv ditt namn för topp 10:",
+    "ranked": "Du är nummer {rank} på topp 10!", "notRanked": "Sparat – men inte tillräckligt för topp 10 den här gången.",
+    "submitError": "Poängen kunde inte sparas: {err}", "sgf": "Spara SGF", "next": "Nästa mästare", "rematch": "Revansch", "menu": "Huvudmeny"
+  },
+  "error": { "ai": "AI:n kunde inte starta: {err}", "start": "Partiet kunde inte starta: {err}" }
+}
