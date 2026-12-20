@@ -106,10 +106,10 @@ export function dialog(title, content, { onClose, wide = false, cls = '' } = {})
 
 // ------------------------------------------------------------------- title
 
-/** Flag buttons for switching the language in one tap (title screen). */
-export function langSwitch(app) {
+/** Flag buttons for switching the language in one tap (title screen, pause menu). */
+export function langSwitch(app, { inline = false } = {}) {
   const cur = getLang();
-  return el('div', { class: 'lang-switch', role: 'radiogroup', 'aria-label': t('ui.settings.language') },
+  return el('div', { class: ['lang-switch', inline && 'inline'], role: 'radiogroup', 'aria-label': t('ui.settings.language') },
     LANGUAGES.map((l) => el('button', {
       type: 'button', class: ['lang-btn', l.id === cur && 'on'], role: 'radio', 'aria-checked': String(l.id === cur),
       lang: l.id, title: l.name, 'aria-label': l.name,
@@ -517,7 +517,9 @@ export function pauseMenu(app) {
     if (!m || m.mode === 'demo' || await app.confirm(t('ui.confirm.quit'))) app.quitToTitle();
   }, { icon: '⌂' }));
   if (app.canExit) items.push(btn(app.framed ? t('ui.menu.exitArcade') : t('ui.menu.exit'), () => app.exit(), { icon: '⏏' }));
-  return dialog(t('ui.pause.title'), el('nav', { class: 'menu pause-menu' }, items), { onClose: () => app.resumeFromPause(), cls: 'pause-dlg' });
+  return dialog(t('ui.pause.title'), el('div', {},
+    el('nav', { class: 'menu pause-menu' }, items),
+    langSwitch(app, { inline: true })), { onClose: () => app.resumeFromPause(), cls: 'pause-dlg' });
 }
 
 // ----------------------------------------------------------------- counting

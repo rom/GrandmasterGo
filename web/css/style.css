@@ -384,3 +384,5 @@ kbd { display: inline-block; padding: 0.05em 0.45em; margin-right: 0.3em; border
 .seg-btn .seg-flag { width: 1.5em; margin-right: 0.45em; }
 .seg-btn:has(.seg-flag) { display: inline-flex; align-items: center; }
 @media (max-width: 600px) { .lang-btn .lang-code { display: none; } .lang-btn { padding: 0.35em; } }
+.lang-switch.inline { position: static; justify-content: center; margin-top: 1em; padding-top: 0.9em; border-top: 1px solid var(--c-line); }
+@media (max-width: 600px) { .lang-switch.inline .lang-btn .lang-code { display: inline; } .lang-switch.inline .lang-btn { padding: 0.35em 0.55em; } }

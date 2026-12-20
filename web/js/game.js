@@ -21,6 +21,16 @@ export class Match {
     this.opts = opts;
     this.mode = opts.mode;
     this.players = opts.players;
+    // Names follow the current language (switchable mid-game from the pause menu).
+    for (const c of [BLACK, WHITE]) {
+      const p = this.players[c];
+      if (p.master) {
+        Object.defineProperty(p, 'name', { get: () => t(`characters.${p.master}.name`), enumerable: true, configurable: true });
+        Object.defineProperty(p, 'title', { get: () => t(`characters.${p.master}.title`), enumerable: true, configurable: true });
+      } else if (p.auto) {
+        Object.defineProperty(p, 'name', { get: () => t('ui.common.you'), enumerable: true, configurable: true });
+      }
+    }
     this.g = new GoGame(app.E, { size: opts.size, rules: opts.rules, handicap: opts.handicap || 0, moves: opts.record || '' });
     this.n = this.g.size;
     this.cursor = null;

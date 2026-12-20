@@ -304,7 +304,7 @@ class App {
 
   playerSetup(master, color) {
     const human = color === 'random' ? (Math.random() < 0.5 ? BLACK : WHITE) : color === 'white' ? WHITE : BLACK;
-    const me = { kind: 'human', name: this.store.profile.name || t('ui.common.you') };
+    const me = { kind: 'human', name: this.store.profile.name || t('ui.common.you'), auto: !this.store.profile.name };
     const ai = { kind: 'ai', master: master.id, level: master.difficulty, name: t(`characters.${master.id}.name`), title: t(`characters.${master.id}.title`) };
     return human === BLACK ? { 1: me, 2: ai } : { 1: ai, 2: me };
   }

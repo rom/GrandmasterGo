@@ -89,7 +89,7 @@
         "Undo: takes back your last move (and the master's answer).",
         "Save SGF: downloads the game record for any Go program.",
         "A game in progress is saved automatically; choose Continue game on the title screen.",
-        "Language: tap a flag in the top right corner of the title screen, or choose Settings → Language."
+        "Language: tap a flag in the top right corner of the title screen or at the bottom of the pause menu, or choose Settings → Language."
       ]}
     ]}
   ],
