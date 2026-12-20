@@ -88,7 +88,8 @@
         "Estimate: shows who owns which part of the board and the expected result.",
         "Undo: takes back your last move (and the master's answer).",
         "Save SGF: downloads the game record for any Go program.",
-        "A game in progress is saved automatically; choose Continue game on the title screen."
+        "A game in progress is saved automatically; choose Continue game on the title screen.",
+        "Language: tap a flag in the top right corner of the title screen, or choose Settings → Language."
       ]}
     ]}
   ],

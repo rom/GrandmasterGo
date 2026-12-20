@@ -28,6 +28,7 @@ The title screen offers:
 | **Demo** | two masters play each other with a commentary banner; starts by itself after `demoIdle` seconds on the title screen. Any key or tap ends it. |
 | **Top 10** | the best wins per difficulty |
 | **Settings**, **Help** | see below; Help is the full online manual (rules, scoring, controls, strategy) in English and Swedish |
+| 🇬🇧 🇸🇪 flags (top right) | switch between English and Swedish in one tap; also in **Settings → Language**. The first visit follows the browser's language (or `-language`). |
 | **Continue** | resumes the game in progress (saved in the browser after every move) |
 
 ### During a game

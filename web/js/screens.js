@@ -1,7 +1,7 @@
 // Menus, dialogs and panels. Every function builds DOM with dom.js and
 // returns the root element; the App mounts it.
 
-import { el, clear, stoneIcon, formatDate, svg } from './dom.js';
+import { el, clear, stoneIcon, formatDate, svg, flagIcon } from './dom.js';
 import { t, tList, getLang, LANGUAGES } from './i18n.js';
 import { ACTIONS } from './store.js';
 import { keyLabel } from './input.js';
@@ -31,7 +31,7 @@ export function seg(options, value, onChange, label) {
         for (const x of btns) x.setAttribute('aria-checked', String(x === b));
         onChange(o.value);
       },
-    }, o.icon ? el('span', { class: 'seg-ico', 'aria-hidden': 'true' }, o.icon) : null, el('span', {}, o.label));
+    }, o.icon ? (o.icon instanceof Node ? o.icon : el('span', { class: 'seg-ico', 'aria-hidden': 'true' }, o.icon)) : null, el('span', {}, o.label));
     btns.push(b);
     wrap.appendChild(b);
   }
@@ -106,6 +106,17 @@ export function dialog(title, content, { onClose, wide = false, cls = '' } = {})
 
 // ------------------------------------------------------------------- title
 
+/** Flag buttons for switching the language in one tap (title screen). */
+export function langSwitch(app) {
+  const cur = getLang();
+  return el('div', { class: 'lang-switch', role: 'radiogroup', 'aria-label': t('ui.settings.language') },
+    LANGUAGES.map((l) => el('button', {
+      type: 'button', class: ['lang-btn', l.id === cur && 'on'], role: 'radio', 'aria-checked': String(l.id === cur),
+      lang: l.id, title: l.name, 'aria-label': l.name,
+      onclick: () => { if (l.id !== getLang()) { app.audio?.sfx?.('select'); app.setLanguage(l.id); } },
+    }, flagIcon(l.id), el('span', { class: 'lang-code' }, l.id.toUpperCase()))));
+}
+
 export function titleScreen(app) {
   const items = [];
   const saved = app.store.saved;
@@ -122,6 +133,7 @@ export function titleScreen(app) {
   if (app.canExit) items.push(btn(app.framed ? t('ui.menu.exitArcade') : t('ui.menu.exit'), () => app.exit(), { icon: '⏏' }));
   const nav = el('nav', { class: 'menu', 'aria-label': t('ui.menu.label') }, items);
   return el('div', { class: 'screen title-screen' },
+    langSwitch(app),
     el('div', { class: 'logo' },
       el('div', { class: 'logo-seal', 'aria-hidden': 'true' }, el('span', {}, '碁')),
       el('h1', { class: 'logo-title' }, el('span', { class: 'l1' }, 'Grandmaster'), el('span', { class: 'l2' }, 'Go')),
@@ -405,7 +417,7 @@ export function settingsScreen(app, onClose, initialTab) {
       row(lbl('gamepad'), toggle(s.gamepad, (v) => set({ gamepad: v })), lbl('gamepadHint')));
   };
   const language = () => el('div', { class: 'form' },
-    row(lbl('language'), seg(LANGUAGES.map((l) => ({ value: l.id, label: l.name })), getLang(), (v) => app.setLanguage(v))),
+    row(lbl('language'), seg(LANGUAGES.map((l) => ({ value: l.id, label: l.name, icon: flagIcon(l.id, 'flag seg-flag') })), getLang(), (v) => app.setLanguage(v), lbl('language'))),
     el('div', { class: 'dlg-actions' }, btn(lbl('resetAll'), async () => {
       if (await app.confirm(lbl('resetAllConfirm'))) { st.resetSettings(); app.applySettings({}); app.showSettings(); }
     })));

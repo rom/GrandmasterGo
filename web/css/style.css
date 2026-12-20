@@ -98,7 +98,7 @@ html[data-theme="contrast"] .btn.primary { color: #000; text-shadow: none; }
 .logo-seal { width: 4.2em; height: 4.2em; border-radius: 0.5em; display: grid; place-items: center; margin-bottom: 0.4em; background: linear-gradient(145deg, #dc4a33, #8a1b12); box-shadow: 0 0 0 0.18em rgba(232, 196, 120, 0.6), 0 0.6em 2em rgba(0, 0, 0, 0.5); transform: rotate(-4deg); }
 .logo-seal span { font-family: var(--font-brush-jp); font-size: 2.8em; color: #fff3df; line-height: 1; }
 .logo-title { margin: 0; font-family: var(--font-display); font-weight: 900; line-height: 0.95; text-transform: uppercase; letter-spacing: 0.08em; }
-.logo-title .l1 { display: block; font-size: clamp(2.1em, 6.5vmin, 4.8em); background: linear-gradient(180deg, #fff4d6 10%, #e8c478 45%, #a8762c 80%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0.08em 0.15em rgba(0, 0, 0, 0.7)); }
+.logo-title .l1 { display: block; font-size: min(clamp(2.1em, 6.5vmin, 4.8em), 8.4vw); background: linear-gradient(180deg, #fff4d6 10%, #e8c478 45%, #a8762c 80%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0.08em 0.15em rgba(0, 0, 0, 0.7)); }
 .logo-title .l2 { display: block; font-size: clamp(3em, 11vmin, 8em); color: var(--c-accent); letter-spacing: 0.14em; margin-left: 0.14em; filter: drop-shadow(0 0.06em 0.12em rgba(0, 0, 0, 0.7)); }
 .tagline { margin: 0.4em 0 0; color: var(--c-muted); font-style: italic; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); max-width: 34em; }
 html[data-theme="ink"] .tagline { text-shadow: none; }
@@ -372,3 +372,15 @@ kbd { display: inline-block; padding: 0.05em 0.45em; margin-right: 0.3em; border
 /* scripts/screenshots.mjs: character portraits on a plain backdrop */
 .shot-char { position: fixed; inset: 0; z-index: 100; background: radial-gradient(ellipse at 50% 40%, #3a2a1c, #120d0a 75%); }
 .shot-clean #stage, .shot-clean #ui, .shot-clean #hud, .shot-clean #cinema, .shot-clean #toasts { visibility: hidden; }
+
+/* language flags: title screen corner and settings */
+.flag { display: block; width: 1.9em; aspect-ratio: 3 / 2; height: auto; border-radius: 0.18em; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0.15em 0.4em rgba(0, 0, 0, 0.45); }
+.lang-switch { position: absolute; top: clamp(0.6em, 2vh, 1.4em); right: clamp(0.6em, 2vw, 1.6em); display: flex; gap: 0.5em; z-index: 2; pointer-events: auto; }
+.lang-btn { display: flex; align-items: center; gap: 0.4em; padding: 0.35em 0.55em; border-radius: 0.5em; border: 1px solid var(--c-line); background: rgba(16, 11, 8, 0.6); color: var(--c-muted); font: inherit; font-size: 0.85em; letter-spacing: 0.08em; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+.lang-btn .flag { width: 1.7em; opacity: 0.7; transition: opacity 0.2s; }
+.lang-btn:hover, .lang-btn:focus-visible { color: var(--c-text); border-color: var(--c-accent-2); transform: translateY(-1px); }
+.lang-btn:hover .flag, .lang-btn.on .flag { opacity: 1; }
+.lang-btn.on { color: var(--c-text); border-color: var(--c-accent-2); background: rgba(60, 40, 20, 0.75); }
+.seg-btn .seg-flag { width: 1.5em; margin-right: 0.45em; }
+.seg-btn:has(.seg-flag) { display: inline-flex; align-items: center; }
+@media (max-width: 600px) { .lang-btn .lang-code { display: none; } .lang-btn { padding: 0.35em; } }

@@ -75,3 +75,23 @@ export function toggleFullscreen() {
   if (document.fullscreenElement) document.exitFullscreen?.();
   else document.documentElement.requestFullscreen?.().catch(() => {});
 }
+
+let flagSeq = 0;
+/** A small vector flag for a language id ('en' → United Kingdom, 'sv' → Sweden). */
+export function flagIcon(lang, cls = 'flag') {
+  const id = `fl${++flagSeq}`;
+  if (lang === 'sv') {
+    return svg('svg', { class: cls, viewBox: '0 0 16 10', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' },
+      svg('rect', { width: 16, height: 10, fill: '#006aa7' }),
+      svg('rect', { x: 5, width: 2, height: 10, fill: '#fecc02' }),
+      svg('rect', { y: 4, width: 16, height: 2, fill: '#fecc02' }));
+  }
+  // Union Jack, with the counterchanged red saltire
+  return svg('svg', { class: cls, viewBox: '0 0 60 30', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' },
+    svg('clipPath', { id: id + 't' }, svg('path', { d: 'M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z' })),
+    svg('rect', { width: 60, height: 30, fill: '#012169' }),
+    svg('path', { d: 'M0,0 L60,30 M60,0 L0,30', stroke: '#fff', 'stroke-width': 6 }),
+    svg('path', { d: 'M0,0 L60,30 M60,0 L0,30', stroke: '#c8102e', 'stroke-width': 4, 'clip-path': `url(#${id}t)` }),
+    svg('path', { d: 'M30,0 v30 M0,15 h60', stroke: '#fff', 'stroke-width': 10 }),
+    svg('path', { d: 'M30,0 v30 M0,15 h60', stroke: '#c8102e', 'stroke-width': 6 }));
+}

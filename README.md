@@ -47,7 +47,8 @@ else.
   accent colour, board wood or a custom board and line colour, stone sets,
   scenery, 2D/3D, coordinates, move numbers, animations, volumes.
 - **Online help** – the full manual with diagrams – and the whole game in
-  **English and Swedish**.
+  **English and Swedish**, switched with the flags on the title screen or
+  in Settings.
 - **Responsive**: phones (portrait and landscape), tablets, desktops and 4K
   TVs; mouse, touch, keyboard and gamepad.
 - **One static Go binary** (~12 MB) with the client embedded, configured by
