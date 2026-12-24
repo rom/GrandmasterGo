@@ -18,15 +18,11 @@ const tables = {}; // lang -> module -> object
 let lang = 'en';
 const listeners = new Set();
 
-function detect() {
-  const saved = (() => { try { return JSON.parse(localStorage.getItem('gmgo.settings') || '{}').lang; } catch { return null; } })();
-  if (saved && LANGUAGES.some((l) => l.id === saved)) return saved;
-  const nav = (navigator.languages || [navigator.language || 'en']).map((x) => String(x).toLowerCase());
-  for (const n of nav) {
-    if (n.startsWith('sv')) return 'sv';
-    if (n.startsWith('en')) return 'en';
-  }
-  return 'en';
+/** The language to start in: the player's saved choice, the first of the
+ *  browser's languages the game has, the server's default, English. */
+export function firstLanguage(saved, server, wanted = navigator.languages || [navigator.language]) {
+  const known = (l) => LANGUAGES.map((l) => l.id).find((x) => x === String(l || '').toLowerCase().split('-')[0]);
+  return known(saved) || wanted.map(known).find(Boolean) || known(server) || 'en';
 }
 
 async function loadLang(l, base) {
@@ -44,9 +40,9 @@ async function loadLang(l, base) {
 let baseURL = '';
 
 /** Loads English (fallback) and the preferred language. */
-export async function initI18n({ base = '', language } = {}) {
+export async function initI18n({ base = '', language, server } = {}) {
   baseURL = base;
-  lang = language || detect();
+  lang = firstLanguage(language, server);
   await loadLang('en', base);
   if (lang !== 'en') await loadLang(lang, base);
   document.documentElement.lang = lang;

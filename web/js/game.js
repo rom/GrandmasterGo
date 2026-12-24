@@ -397,7 +397,7 @@ export class Match {
   async confirmPass() {
     // passing is final only after the opponent passes too; ask on the first pass
     if (this.app.store.get('animations') === false || this.state.passes > 0) return this.doPass(this.state.toPlay);
-    const ok = await this.app.confirm(t('ui.confirm.pass'), t('ui.hud.pass'));
+    const ok = await this.app.confirm(() => t('ui.confirm.pass'), () => t('ui.hud.pass'));
     if (ok) this.doPass(this.state.toPlay);
   }
 

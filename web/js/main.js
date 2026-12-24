@@ -1,7 +1,8 @@
 // Grandmaster Go – application controller: boot, screens, settings,
 // matches, demo mode, cutscenes, arcade integration.
 
-import { initI18n, t, setLang, getLang, onLangChange, translateDOM } from './i18n.js';
+import { initI18n, t, setLang, getLang, onLangChange, translateDOM, LANGUAGES } from './i18n.js';
+import { mountFlags, showFlags } from './langflags.js';
 import { Store } from './store.js';
 import { Input } from './input.js';
 import { loadEngine, presets as enginePresets, AI, maxHandicap } from './engine.js';
@@ -20,6 +21,11 @@ const FALLBACK_MASTERS = [
   { id: 'kage', difficulty: 'super-hard', scenario: 'japanese', music: 'japanese', color: '#4b4f7a' },
   { id: 'ryujin', difficulty: 'insane', scenario: 'dragon', music: 'dragon', color: '#2fa37a' },
 ];
+
+const FLAGS = {
+  en: '<svg viewBox="0 0 60 30"><clipPath id="uj"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path fill="#012169" d="M0,0 h60 v30 h-60 z"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uj)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>',
+  sv: '<svg viewBox="0 0 16 10"><path fill="#006AA7" d="M0,0 h16 v10 h-16 z"/><path fill="#FECC02" d="M5,0 h2 v10 h-2 z M0,4 h16 v2 h-16 z"/></svg>',
+};
 
 async function optional(path) {
   try { return await import(path); } catch (e) { console.warn('optional module failed:', path, e); return null; }
@@ -44,7 +50,7 @@ class App {
     this.server = await fetch('api/config', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
     this.store = new Store(this.server);
     progress(0.1);
-    await initI18n({ language: this.store.get('lang') || undefined });
+    await initI18n({ language: this.store.get('lang'), server: this.server.language });
     translateDOM();
     progress(0.2);
     const [E, board2d, board3d, sceneryMod, charMod, cinemaMod, audioMod] = await Promise.all([
@@ -89,6 +95,8 @@ class App {
     window.addEventListener('keydown', unlock, { once: false });
     document.addEventListener('visibilitychange', () => this.onVisibility());
     onLangChange(() => this.relabel());
+    mountFlags({ names: Object.fromEntries(LANGUAGES.map((l) => [l.id, l.name])), draw: (l) => FLAGS[l], current: getLang, onChange: onLangChange, pick: (l) => this.setLanguage(l) });
+    showFlags(true); // css/flags.css hides them during play and films
     this.ai.ready.catch((e) => this.toast(t('ui.error.ai', { err: e.message }), 'warn'));
     progress(1);
     await sleep(150);
@@ -197,10 +205,17 @@ class App {
   /** Rebuilds the visible screen in the new language. */
   relabel() {
     translateDOM();
-    const top = this.overlays[this.overlays.length - 1];
-    if (top?.rebuild) top.rebuild();
     if (this.screen?.rebuild) this.screen.rebuild();
-    if (this.match) this.match.buildHUD(), this.match.update();
+    if (this.match) {
+      for (const p of Object.values(this.match.players)) {
+        if (p.master) { p.name = t(`characters.${p.master}.name`); p.title = t(`characters.${p.master}.title`); }
+        else if (this.match.vsAI) p.name = this.store.profile.name || t('ui.common.you');
+      }
+      this.match.buildHUD();
+      if (this.countPanel) this.showCounting(this.match);
+      this.match.update();
+    }
+    for (const o of this.overlays) o.rebuild();
   }
 
   // ----------------------------------------------------------------- music
@@ -265,11 +280,12 @@ class App {
 
   closeOverlays() { while (this.overlays.length) { const o = this.overlays.pop(); o.wrap.remove(); } }
 
+  /** text and okLabel are functions, so that the dialog can follow a change of language. */
   confirm(text, okLabel) {
     return new Promise((resolve) => {
       let entry;
       const done = (v) => { if (this.overlays[this.overlays.length - 1] === entry) { this.overlays.pop(); entry.wrap.remove(); } resolve(v); };
-      entry = this.overlay(() => S.confirmDialog(text, okLabel, done), { onClose: () => resolve(false), name: 'confirm' });
+      entry = this.overlay(() => S.confirmDialog(text(), okLabel?.(), done), { onClose: () => resolve(false), name: 'confirm' });
     });
   }
 
@@ -293,11 +309,12 @@ class App {
   }
 
   showCampaign() { this.setScreen(() => S.campaignScreen(this), 'campaign'); this.armIdle(false); }
-  showCampaignSetup(m) { this.audio?.sfx?.('select'); this.setScreen(() => S.campaignSetup(this, m), 'campaign-setup'); }
-  showSetup(mode) { this.setScreen(() => S.setupScreen(this, mode), 'setup'); this.armIdle(false); }
+  // "chosen" keeps what the player has set when the screen is rebuilt
+  showCampaignSetup(m) { const chosen = {}; this.audio?.sfx?.('select'); this.setScreen(() => S.campaignSetup(this, m, chosen), 'campaign-setup'); }
+  showSetup(mode) { const chosen = {}; this.setScreen(() => S.setupScreen(this, mode, chosen), 'setup'); this.armIdle(false); }
   showTop10() { this.overlay(() => S.top10Screen(this, () => this.closeTop()), { name: 'top10' }); }
-  showSettings(tab) { this.overlay(() => S.settingsScreen(this, () => this.closeTop(), tab), { name: 'settings' }); }
-  showHelp(tab) { this.overlay(() => S.helpScreen(this, () => this.closeTop(), tab), { name: 'help' }); }
+  showSettings(tab) { this.overlay(() => S.settingsScreen(this, () => this.closeTop(), tab, (id) => { tab = id; }), { name: 'settings' }); }
+  showHelp(tab) { this.overlay(() => S.helpScreen(this, () => this.closeTop(), tab, (id) => { tab = id; }), { name: 'help' }); }
   maxHandicap(size) { return maxHandicap(this.E, size); }
 
   // ------------------------------------------------------------- matches
@@ -647,5 +664,5 @@ window.__app = app; // for debugging and the screenshot script
 app.boot().catch((e) => {
   console.error(e);
   const b = document.getElementById('boot');
-  if (b) { b.classList.add('failed'); b.querySelector('.boot-msg').textContent = 'Grandmaster Go could not start: ' + e.message; }
+  if (b) { b.classList.add('failed'); b.querySelector('.boot-msg').textContent = 'Grandmaster Go could not start · Grandmaster Go kunde inte starta: ' + e.message; }
 });

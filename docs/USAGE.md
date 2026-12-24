@@ -166,7 +166,7 @@ with its default.
 | `game.stones` | `-stones` | `classic` | `classic`, `yunzi`, `jade`, `glass`, `ink` |
 | `game.scenario` | `-scenario` | `auto` | `auto` (the master's own), `garden`, `korean`, `castle`, `chinese`, `japanese`, `dragon` |
 | `game.view` | `-view` | `3d` | `2d` or `3d` |
-| `game.language` | `-language` | `auto` | `auto` (browser), `en`, `sv` |
+| `game.language` | `-language` | `auto` | for browsers that prefer none of the game's languages: `auto` (= English), `en`, `sv` |
 | `game.musicVolume` | `-music-volume` | `0.6` | default music volume 0–1 |
 | `game.sfxVolume` | `-sfx-volume` | `0.8` | default effects volume 0–1 |
 | `game.demoIdle` | `-demo-idle` | `90` | seconds on the title screen before the demo starts (0 = never) |
