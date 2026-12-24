@@ -1,0 +1,38 @@
+/* Language flags, the outermost thing in the top right corner. They take up
+   80 x 42 px plus the safe area: keep that free, or move what is there left. */
+#lang-flags {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: calc(10px + env(safe-area-inset-right, 0px));
+  z-index: 1000;
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+#lang-flags[hidden] { display: none; }
+#lang-flags button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 0.55;
+  cursor: pointer;
+}
+#lang-flags svg { display: block; width: 28px; height: 20px; border-radius: 3px; }
+#lang-flags button:hover, #lang-flags button:focus-visible, #lang-flags button[aria-checked="true"] { opacity: 1; }
+#lang-flags button[aria-checked="true"] svg { outline: 2px solid #fff; }
+#lang-flags button:focus-visible { outline: 2px solid #ffd23f; outline-offset: 1px; }
+
+/* Not during play and films: only when a menu or a dialog is open. */
+body:has(#boot:not(.done)) #lang-flags,
+body:has(#app[data-cinema]) #lang-flags,
+body:has(#app:not([data-mode="menu"])):not(:has(.overlay:not(.closing))) #lang-flags { display: none; }
+/* Menus and dialogs that would reach the corner start below the flags. */
+@media (max-width: 1260px) { .screen, .overlay { padding-top: calc(50px + env(safe-area-inset-top, 0px)); } }
+body:has(.overlay:not(.closing)) .player-panel.side-w { translate: 0 36px; }

@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { firstLanguage } from '../js/i18n.js';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -58,4 +59,12 @@ test('literal keys used in the client exist', () => {
     }
   }
   assert.deepEqual([...missing], []);
+});
+
+test('language order: saved choice, browser, server, English', () => {
+  assert.equal(firstLanguage('en', 'sv', ['sv-SE']), 'en');
+  assert.equal(firstLanguage('', 'en', ['fi', 'sv-SE', 'en']), 'sv');
+  assert.equal(firstLanguage('', 'sv', ['en-GB', 'sv']), 'en');
+  assert.equal(firstLanguage('', 'sv', ['fi', 'fr']), 'sv');
+  assert.equal(firstLanguage('', undefined, ['fi']), 'en');
 });

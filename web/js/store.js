@@ -43,7 +43,7 @@ export const DEFAULT_KEYS = {
 /** Built-in defaults; the server's /api/config overrides some. */
 export function baseSettings(server = {}) {
   return {
-    lang: server.language && server.language !== 'auto' ? server.language : null,
+    lang: null, // until the player chooses: see firstLanguage in i18n.js
     difficulty: server.defaultDifficulty || 'normal',
     boardSize: server.boardSize || 19,
     rules: server.rules || 'japanese',

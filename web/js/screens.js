@@ -175,9 +175,9 @@ export function campaignScreen(app) {
       grid), { onClose: () => app.showTitle(), wide: true, cls: 'campaign-dlg' }));
 }
 
-export function campaignSetup(app, master) {
+export function campaignSetup(app, master, chosen) {
   const s = app.store.settings;
-  const opts = { size: 'master', color: s.playerColor === 'white' ? 'white' : s.playerColor, rules: s.rules };
+  const opts = chosen.opts ||= { size: 'master', color: s.playerColor === 'white' ? 'white' : s.playerColor, rules: s.rules };
   const bio = el('div', { class: 'cs-bio' },
     el('h3', {}, t(`characters.${master.id}.name`)),
     el('div', { class: 'cs-title' }, t(`characters.${master.id}.title`)),
@@ -211,13 +211,14 @@ export function campaignSetup(app, master) {
 
 // ------------------------------------------------------------------- setup
 
-export function setupScreen(app, mode) {
+export function setupScreen(app, mode, chosen) {
   const s = app.store.settings;
   const rules0 = app.presets.rules[s.rules];
-  const o = {
+  const o = chosen.o ||= {
     size: s.boardSize, rules: s.rules, komi: s.komi ?? rules0.komi, handicap: s.handicap, color: s.playerColor,
     difficulty: s.difficulty, scenario: s.scenario, custom: { ...rules0 },
-    blackName: t('ui.color.black'), whiteName: t('ui.color.white'),
+    blackName: null, whiteName: null, // null: the colour's name
+    opponent: (app.masters.find((m) => m.difficulty === s.difficulty) || app.masters[2]).id,
   };
   const komiOut = el('output', { class: 'sl-out' });
   const komiIn = el('input', { type: 'number', class: 'num', step: '0.5', min: '-50', max: '50', value: String(o.komi), 'aria-label': t('ui.setup.komi'), oninput: () => { o.komi = +komiIn.value; } });
@@ -245,18 +246,17 @@ export function setupScreen(app, mode) {
   fillCustom();
   const ruleOpts = [...app.ruleOrder, 'custom'].map((id) => ({ value: id, label: t('ui.rules.' + id + '.name') }));
   const opponents = app.masters.map((m) => ({ value: m.id, label: `${t('ui.difficulty.' + m.difficulty)} — ${t(`characters.${m.id}.name`)}` }));
-  let opponent = (app.masters.find((m) => m.difficulty === o.difficulty) || app.masters[2]).id;
   const form = el('div', { class: 'form' });
   if (mode === 'free') {
     form.append(
-      row(t('ui.setup.opponent'), select(opponents, opponent, (v) => { opponent = v; })),
+      row(t('ui.setup.opponent'), select(opponents, o.opponent, (v) => { o.opponent = v; })),
       row(t('ui.setup.color'), seg([
         { value: 'black', label: t('ui.color.black'), icon: stoneIcon(1) },
         { value: 'white', label: t('ui.color.white'), icon: stoneIcon(2) },
         { value: 'random', label: t('ui.color.random'), icon: '⚄' }], o.color, (v) => { o.color = v; })));
   } else {
-    const bn = el('input', { type: 'text', class: 'txt', maxlength: '16', value: o.blackName, 'aria-label': t('ui.color.black'), oninput: () => { o.blackName = bn.value; } });
-    const wn = el('input', { type: 'text', class: 'txt', maxlength: '16', value: o.whiteName, 'aria-label': t('ui.color.white'), oninput: () => { o.whiteName = wn.value; } });
+    const bn = el('input', { type: 'text', class: 'txt', maxlength: '16', value: o.blackName ?? t('ui.color.black'), 'aria-label': t('ui.color.black'), oninput: () => { o.blackName = bn.value; } });
+    const wn = el('input', { type: 'text', class: 'txt', maxlength: '16', value: o.whiteName ?? t('ui.color.white'), 'aria-label': t('ui.color.white'), oninput: () => { o.whiteName = wn.value; } });
     form.append(row(t('ui.setup.blackName'), bn), row(t('ui.setup.whiteName'), wn));
   }
   form.append(
@@ -276,11 +276,11 @@ export function setupScreen(app, mode) {
     rules.komi = Math.round((Number.isFinite(o.komi) ? o.komi : rules.komi) * 2) / 2;
     app.store.set({ boardSize: o.size, rules: o.rules === 'custom' ? app.store.get('rules') : o.rules, handicap: o.handicap, playerColor: o.color });
     if (mode === 'free') {
-      const m = app.masters.find((x) => x.id === opponent);
+      const m = app.masters.find((x) => x.id === o.opponent);
       app.store.set({ difficulty: m.difficulty });
       app.startFree({ master: m, size: o.size, rules, handicap: o.handicap, color: o.color, scenario: o.scenario });
     } else {
-      app.startLocal({ size: o.size, rules, handicap: o.handicap, scenario: o.scenario, names: [o.blackName.trim() || t('ui.color.black'), o.whiteName.trim() || t('ui.color.white')] });
+      app.startLocal({ size: o.size, rules, handicap: o.handicap, scenario: o.scenario, names: [o.blackName?.trim() || t('ui.color.black'), o.whiteName?.trim() || t('ui.color.white')] });
     }
   };
   return el('div', { class: 'screen' }, dialog(t(mode === 'free' ? 'ui.setup.titleFree' : 'ui.setup.titleLocal'), el('div', {},
@@ -325,7 +325,7 @@ export function top10Screen(app, onClose) {
 
 // ----------------------------------------------------------------- settings
 
-export function settingsScreen(app, onClose, initialTab) {
+export function settingsScreen(app, onClose, initialTab, onTab) {
   const st = app.store;
   const s = st.settings;
   const set = (patch) => app.applySettings(patch);
@@ -343,7 +343,7 @@ export function settingsScreen(app, onClose, initialTab) {
       return inp;
     })()),
     row(lbl('progress'), btn(lbl('resetProgress'), async () => {
-      if (await app.confirm(lbl('resetProgressConfirm'))) { st.campaign = { beaten: [], finale: false }; app.toast(lbl('progressReset'), 'info'); }
+      if (await app.confirm(() => lbl('resetProgressConfirm'))) { st.campaign = { beaten: [], finale: false }; app.toast(lbl('progressReset'), 'info'); }
     })));
   const display = () => el('div', { class: 'form' },
     row(lbl('view'), seg([{ value: '2d', label: '2D' }, { value: '3d', label: '3D' }], s.view, (v) => set({ view: v }))),
@@ -407,7 +407,7 @@ export function settingsScreen(app, onClose, initialTab) {
   const language = () => el('div', { class: 'form' },
     row(lbl('language'), seg(LANGUAGES.map((l) => ({ value: l.id, label: l.name })), getLang(), (v) => app.setLanguage(v))),
     el('div', { class: 'dlg-actions' }, btn(lbl('resetAll'), async () => {
-      if (await app.confirm(lbl('resetAllConfirm'))) { st.resetSettings(); app.applySettings({}); app.showSettings(); }
+      if (await app.confirm(() => lbl('resetAllConfirm'))) { st.resetSettings(); app.applySettings({}); app.showSettings(); }
     })));
   return dialog(t('ui.settings.title'), tabs([
     { id: 'game', label: lbl('tabGame'), build: game },
@@ -415,7 +415,7 @@ export function settingsScreen(app, onClose, initialTab) {
     { id: 'audio', label: lbl('tabAudio'), build: audio },
     { id: 'controls', label: lbl('tabControls'), build: controls },
     { id: 'language', label: lbl('tabLanguage'), build: language },
-  ], initialTab), { onClose, wide: true, cls: 'settings-dlg' });
+  ], initialTab, onTab), { onClose, wide: true, cls: 'settings-dlg' });
 }
 
 // --------------------------------------------------------------------- help
@@ -462,7 +462,7 @@ export function diagram(rows, caption) {
   return el('figure', { class: 'fig' }, root, caption ? el('figcaption', {}, caption) : null);
 }
 
-export function helpScreen(app, onClose, initialTab) {
+export function helpScreen(app, onClose, initialTab, onTab) {
   const sections = (id) => {
     const v = t('help.' + id);
     return Array.isArray(v) ? v : [];
@@ -474,7 +474,7 @@ export function helpScreen(app, onClose, initialTab) {
     return wrap;
   };
   const ids = ['basics', 'rules', 'scoring', 'modes', 'controls', 'tips', 'about'];
-  return dialog(t('ui.help.title'), tabs(ids.map((id) => ({ id, label: t('ui.help.tab_' + id), build: page(id) })), initialTab),
+  return dialog(t('ui.help.title'), tabs(ids.map((id) => ({ id, label: t('ui.help.tab_' + id), build: page(id) })), initialTab, onTab),
     { onClose, wide: true, cls: 'help-dlg' });
 }
 
@@ -498,11 +498,11 @@ export function pauseMenu(app) {
   if (m && m.mode !== 'demo' && m.phase === 'play') {
     items.push(btn(t('ui.pause.save'), () => app.downloadSGF(), { icon: '⤓' }));
     items.push(btn(t('ui.pause.resign'), async () => {
-      if (await app.confirm(t('ui.confirm.resign'))) app.resign();
+      if (await app.confirm(() => t('ui.confirm.resign'))) app.resign();
     }, { icon: '⚐' }));
   }
   items.push(btn(t('ui.pause.quit'), async () => {
-    if (!m || m.mode === 'demo' || await app.confirm(t('ui.confirm.quit'))) app.quitToTitle();
+    if (!m || m.mode === 'demo' || await app.confirm(() => t('ui.confirm.quit'))) app.quitToTitle();
   }, { icon: '⌂' }));
   if (app.canExit) items.push(btn(app.framed ? t('ui.menu.exitArcade') : t('ui.menu.exit'), () => app.exit(), { icon: '⏏' }));
   return dialog(t('ui.pause.title'), el('nav', { class: 'menu pause-menu' }, items), { onClose: () => app.resumeFromPause(), cls: 'pause-dlg' });
@@ -563,18 +563,23 @@ export function resultScreen(app, info) {
   if (info.points > 0) {
     parts.push(el('div', { class: 'points' }, el('span', { class: 'pts-lbl' }, t('ui.result.points')), el('span', { class: 'pts' }, new Intl.NumberFormat(getLang()).format(info.points))));
     if (app.server.scores) {
-      const name = el('input', { type: 'text', class: 'txt', maxlength: '16', value: app.store.profile.name || '', 'aria-label': t('ui.result.name'), placeholder: t('ui.result.name') });
-      const status = el('p', { class: 'submit-status', 'aria-live': 'polite' });
+      const name = el('input', { type: 'text', class: 'txt', maxlength: '16', value: info.name ?? app.store.profile.name ?? '', 'aria-label': t('ui.result.name'), placeholder: t('ui.result.name'), oninput: () => { info.name = name.value; } });
+      // name and status stay when the dialog is rebuilt in another language
+      info.status ||= () => '';
+      const status = el('p', { class: 'submit-status', 'aria-live': 'polite' }, info.status());
+      const say = (text) => { info.status = text; info.showStatus(); };
       const send = btn(t('ui.result.submit'), async () => {
         const nm = name.value.trim();
         if (!nm) { name.focus(); return; }
         app.store.profile = { ...app.store.profile, name: nm };
-        send.disabled = true;
-        status.textContent = t('ui.common.loading');
+        info.sent = true;
+        say(() => t('ui.common.loading'));
         const r = await app.submitScore({ ...info.submission, name: nm });
-        if (r.ok) status.textContent = r.rank ? t('ui.result.ranked', { rank: r.rank }) : t('ui.result.notRanked');
-        else { status.textContent = t('ui.result.submitError', { err: r.error || '?' }); send.disabled = false; }
+        if (!r.ok) info.sent = false;
+        say(() => (!r.ok ? t('ui.result.submitError', { err: r.error || '?' }) : r.rank ? t('ui.result.ranked', { rank: r.rank }) : t('ui.result.notRanked')));
       }, { primary: true, icon: '★' });
+      info.showStatus = () => { status.textContent = info.status(); send.disabled = !!info.sent; };
+      info.showStatus();
       parts.push(el('div', { class: 'submit' }, el('label', {}, t('ui.result.enterName')), el('div', { class: 'submit-row' }, name, send), status));
     }
   }
